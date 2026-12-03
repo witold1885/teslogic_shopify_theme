@@ -9,7 +9,7 @@ body {
 }
 
 .contacts {
-    @include responsive(padding, 100px, 0, 185px);
+    @include responsive(padding, 216px, 0, 185px);
     background-color: #FFF;
     color: #000;
 

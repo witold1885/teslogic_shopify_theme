@@ -21,6 +21,7 @@ const pagesMap = {
     },
     Installers: { slug: 'installers', lcp: { desktop: 'installers_sketch' } },
     Partners: { slug: 'partners' },
+    Contacts: { slug: 'contacts' },
     Product: {
         slug: 'product',
         lcp: { image: "{{ product.featured_image | img_url: '1052x1052' }}" },
