@@ -1,0 +1,136 @@
+@use 'flexbox' as flexbox;
+@use 'fonts' as fonts;
+@use 'layout' as layout;
+@use 'text' as text;
+@use 'mixins' as *;
+
+body {
+    background-color: #FFF;
+}
+
+.contacts {
+    @include responsive(padding, 100px, 0, 185px);
+    background-color: #FFF;
+    color: #000;
+
+    &__wrap {
+        @extend %flex-center-start;
+        @include responsive(gap, 175px);
+    }
+
+    &__title {
+        @extend %font-manrope-52, %font-500, %text-black;
+    }
+
+    &__info {
+        @extend %flex-column;
+        @include responsive(gap, 44px);
+        @include responsive(width, 425px);
+
+        &-top {
+            @extend %flex-column, %gap-24;
+        }
+
+        &-notes {
+            @extend %flex-column, %gap-16, %font-manrope-18;
+            color: #4D4D4D;
+
+            &-highlighted {
+                @extend %flex-column, %gap-16, %font-manrope-14;
+                @include responsive(padding, 12px);
+                @include responsive(border-radius, 12px);
+                border: 1px solid rgba(0, 0, 0, 0.10);
+                background: #F6F6F6;
+            }
+        }
+
+        &-item {
+            @extend %flex-column, %gap-16;
+
+            &-title {
+                @extend %font-manrope, %font-500;
+                @include text(32px, 40px);
+            }
+
+            &-texts {
+                @extend %flex-column;
+                @include responsive(gap, 15px);
+            }
+
+            &-text {
+                @extend %flex-column, %gap-8, %font-manrope-18;
+                color: #4D4D4D;
+            }
+        }
+    }
+
+    &__form {
+        @extend %flex-column-start;
+        @include responsive(gap, 32px);
+        @include responsive(width, 526px);
+        @include responsive(padding, 36px, 40px);
+        @include responsive(border-radius, 40px);
+        background: #403CF7;
+    }
+
+
+    &__fields {
+        @extend %w-full, %flex-column, %gap-28;
+    }
+
+    &__field {
+        @extend %w-full, %flex-column, %gap-8, %relative;
+
+        &-label, &-input, &-textarea {
+            @extend %font-manrope;
+            @include text(16px, 20px);
+        }
+
+        &-label {
+            @extend %font-500, %text-white;
+        }
+
+        &-input, &-textarea {
+            @extend %w-full, %text-black;
+            @include responsive(border-radius, 6px);
+            border: 1px solid #D9D9D9;
+            background: #FFFFFF;
+
+            &[aria-invalid="true"] {
+                border: 1px solid #FC3E30;
+            }
+        }
+
+        &-input {
+            @include responsive(height, 52px);
+            @include responsive(padding, 0px, 16px);
+        }
+
+        &-textarea {
+            @include responsive(height, 132px);
+            @include responsive(padding, 16px);
+            resize: none;
+        }
+
+        &-error {
+            @extend %absolute, %font-manrope-14;
+            @include responsive(bottom, -22px);
+            left: 0;
+            color: #FC3E30;
+        }
+    }
+
+    &__button {
+        @extend %w-full, %font-manrope-18, %font-500;
+        @include responsive(height, 52px); 
+        @include responsive(border-radius, 54px);
+        background: #FFF;
+        backdrop-filter: blur(8px);
+        color: #403CF7;
+    }
+
+    &__success {
+        @extend %font-manrope, %text-center;
+        @include text(20px, 32px);
+    }
+}

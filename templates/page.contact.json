@@ -1,13 +1,12 @@
 {
   "sections": {
-    "form": {
-      "type": "contact-form",
+    "contacts_react": {
+      "type": "contacts_react",
       "settings": {
-        "heading": "Contact us"
       }
     }
   },
   "order": [
-    "form"
+    "contacts_react"
   ]
 }
