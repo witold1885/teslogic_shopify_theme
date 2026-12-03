@@ -1,9 +1,16 @@
-import { useState, useMemo, useCallback, type FC, type ElementType, type ChangeEvent, useRef, type FormEvent } from 'react'
-import type { FeedbackPayload } from '../types/subscribe'
+import { useState, useRef, useMemo, useCallback, type FC, type ElementType, type ChangeEvent, type FormEvent } from 'react'
 import * as yup from 'yup'
 import '../assets/styles/contacts.scss'
 import { mountForShopify } from './mount'
+import { useInlineStyles } from '../hooks/inline-styles'
 import InfoLayout from '../layouts/InfoLayout'
+
+interface FeedbackPayload {
+    name: string
+    email: string
+    phone: string
+    body: string
+}
 
 interface FeedbackField {
     label: string
@@ -42,12 +49,16 @@ const contactItems: Record<string, { label: string; value: string }[]> = {
 }
 
 const Contacts: FC = () => {
+    const { isMobile } = useInlineStyles()
+
     const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
 
     const contacted = params?.get('contact_posted') === 'true' || false
 
     const [data, setData] = useState<FeedbackPayload>({ name: '', email: '', phone: '', body: '' })
     const [errors, setErrors] = useState<Record<keyof FeedbackPayload, string | null>>(defaultErrors)
+
+    const formRef = useRef<HTMLFormElement>(null)
 
     const fields: Record<keyof FeedbackPayload, FeedbackField> = useMemo(() => Object.entries({
         name: { label: 'Name', component: 'input', type: 'text', autoComplete: 'name', placeholder: 'Enter your name' },
@@ -78,8 +89,6 @@ const Contacts: FC = () => {
         }
     }, [])
 
-    const formRef = useRef<HTMLFormElement>(null)
-
     const onSubmit = useCallback(async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
         setErrors(defaultErrors)
@@ -94,24 +103,24 @@ const Contacts: FC = () => {
             <div className="contacts__wrap container">
                 <div className="contacts__info">
                     <div className="contacts__info-top">
-                        <h2 className="contacts__title">Contact us</h2>
+                        <h2 className={`contacts__title ${!isMobile ? 'animate animate-big' : ''}`}>Contact us</h2>
                         <div className="contacts__info-notes">
-                            <div>
+                            <div className="animate animate-small">
                                 Our <a href="/faq">FAQ</a> section provides answers to all frequently asked questions. 
                                 If your inquiry is not listed there, please don't hesitate to contact our Support team.
                             </div>
-                            <div className="contacts__info-notes-highlighted">
+                            <div className="contacts__info-notes-highlighted animate animate-small">
                                 Support is available Monday to Friday. Messages sent on weekends will be answered on the next business day.
                             </div>
-                            <div>We will also be glad to receive your feedback and any ideas.</div>
+                            <div className="animate animate-small">We will also be glad to receive your feedback and any ideas.</div>
                         </div>
                     </div>
                     {Object.entries(contactItems).map(([key, items]) => (
                         <div className="contacts__info-item" key={key}>
-                            <div className="contacts__info-item-title">{key}:</div>
+                            <div className="contacts__info-item-title animate animate-small">{key}:</div>
                             <div className="contacts__info-item-texts">
                                 {items.map(({ label, value }, index) => (
-                                    <div className="contacts__info-item-text" key={`${key}-${index}`}>
+                                    <div className="contacts__info-item-text animate animate-small" key={`${key}-${index}`}>
                                         <span>{label}</span>
                                         <a href={`mailto:${value}`}>{value}</a>
                                     </div>
@@ -122,7 +131,7 @@ const Contacts: FC = () => {
                 </div>
                 <form
                     ref={formRef}
-                    className="contacts__form"
+                    className="contacts__form animate animate-big"
                     method="POST"
                     action="/contact#ContactForm"
                     onSubmit={onSubmit}

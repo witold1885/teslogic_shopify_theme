@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import type { CustomSubscribePayload, DiscountSubscribePayload, FeedbackPayload, SubscribeResponse } from '../../types/subscribe'
+import type { CustomSubscribePayload, DiscountSubscribePayload, SubscribeResponse } from '../../types/subscribe'
 import { initialState } from '../states/subscribe'
 
 export const customSubscribe = createAsyncThunk(
@@ -50,21 +50,6 @@ export const vipSubscribe = createAsyncThunk(
 
         if (!result.data.success) {
             return rejectWithValue(result.data.message)
-        }
-
-        return result.data
-    }
-)
-
-export const contactUs = createAsyncThunk(
-    'subscribe/contactUs',
-    async (data: FeedbackPayload, { rejectWithValue }) => {
-        const { default: shopify } = await import('../shopify')
-        console.log({ data })
-        const result = await shopify.post<any>('contact', data)
-
-        if (!result.success) {
-            return rejectWithValue(result.message)
         }
 
         return result.data
@@ -128,22 +113,6 @@ export const subscribeSlice = createSlice({
                 state.vipSubscribed = false
                 state.error = action.payload as string
                 state.vipSubscribeError = action.payload as string
-            })
-            .addCase(contactUs.pending, (state) => {
-                state.loading = true
-                state.contacted = false
-                state.error = null
-                state.contactError = null
-            })
-            .addCase(contactUs.fulfilled, (state) => {
-                state.loading = false
-                state.contacted = true
-            })
-            .addCase(contactUs.rejected, (state, action) => {
-                state.loading = false
-                state.contacted = false
-                state.error = action.payload as string
-                state.contactError = action.payload as string
             })
     }
 })

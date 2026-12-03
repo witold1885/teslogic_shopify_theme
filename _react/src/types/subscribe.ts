@@ -12,10 +12,3 @@ export interface SubscribeResponse {
     success: boolean
     message?: string
 }
-
-export type FeedbackPayload = {
-    name: string
-    email: string
-    phone: string
-    body: string
-}

@@ -9,31 +9,51 @@ body {
 }
 
 .contacts {
-    @include responsive(padding, 216px, 0, 185px);
+    @include res-desktop(padding, 216px, 0, 185px);
     background-color: #FFF;
     color: #000;
 
+    @include mobile() {
+        @include res-mobile(padding, 116px, 0, 76px);
+    }
+
     &__wrap {
-        @extend %flex-center-start;
-        @include responsive(gap, 175px);
+        @extend %container, %flex-center-start, %mob\:flex-column;
+        @include res-desktop(gap, 175px);
+
+        @include mobile() {
+            @include res-mobile(gap, 64px);
+        }
     }
 
     &__title {
         @extend %font-manrope-52, %font-500, %text-black;
+
+        @include mobile() {
+            @include text-mobile(32px, 40px);
+        }
+    }
+
+    &__info, &__form {
+        @extend %mob\:w-full;
     }
 
     &__info {
-        @extend %flex-column;
-        @include responsive(gap, 44px);
-        @include responsive(width, 425px);
+        @extend %flex-column, %mob\:gap-24;
+        @include res-desktop(gap, 44px);
+        @include res-desktop(width, 425px);
 
         &-top {
-            @extend %flex-column, %gap-24;
+            @extend %flex-column, %gap-24, %mob\:gap-16;
         }
 
         &-notes {
-            @extend %flex-column, %gap-16, %font-manrope-18;
+            @extend %flex-column, %gap-16, %mob\:gap-12, %font-manrope-18;
             color: #4D4D4D;
+
+            @include mobile() {
+                @include text-mobile(16px, 20px);
+            }
 
             &-highlighted {
                 @extend %flex-column, %gap-16, %font-manrope-14;
@@ -45,11 +65,15 @@ body {
         }
 
         &-item {
-            @extend %flex-column, %gap-16;
+            @extend %flex-column, %gap-16, %mob\:gap-8;
 
             &-title {
                 @extend %font-manrope, %font-500;
-                @include text(32px, 40px);
+                @include text-desktop(32px, 40px);
+
+                @include mobile() {
+                    @include text-mobile(24px, 32px);
+                }
             }
 
             &-texts {
@@ -60,6 +84,10 @@ body {
             &-text {
                 @extend %flex-column, %gap-8, %font-manrope-18;
                 color: #4D4D4D;
+
+                @include mobile() {
+                    @include text-mobile(16px, 20px);
+                }
             }
         }
     }
@@ -67,12 +95,15 @@ body {
     &__form {
         @extend %flex-column-start;
         @include responsive(gap, 32px);
-        @include responsive(width, 526px);
-        @include responsive(padding, 36px, 40px);
+        @include res-desktop(width, 526px);
+        @include res-desktop(padding, 36px, 40px);
         @include responsive(border-radius, 40px);
         background: #403CF7;
-    }
 
+        @include mobile() {
+            @include res-mobile(padding, 28px, 24px);
+        }
+    }
 
     &__fields {
         @extend %w-full, %flex-column, %gap-28;
@@ -131,6 +162,10 @@ body {
 
     &__success {
         @extend %font-manrope, %text-center, %text-white;
-        @include text(20px, 32px);
+        @include text-desktop(20px, 32px);
+
+        @include mobile() {
+            @include text-mobile(18px, 25.2px);
+        }
     }
 }
