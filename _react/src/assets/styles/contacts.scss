@@ -130,7 +130,7 @@ body {
     }
 
     &__success {
-        @extend %font-manrope, %text-center;
+        @extend %font-manrope, %text-center, %text-white;
         @include text(20px, 32px);
     }
 }

@@ -1,11 +1,8 @@
-import { useState, useMemo, useCallback, type FC, type ElementType, type ChangeEvent } from 'react'
+import { useState, useMemo, useCallback, type FC, type ElementType, type ChangeEvent, useRef, type FormEvent } from 'react'
 import type { FeedbackPayload } from '../types/subscribe'
 import * as yup from 'yup'
 import '../assets/styles/contacts.scss'
 import { mountForShopify } from './mount'
-// import { useAppDispatch, useAppSelector } from '../redux/hooks'
-// import { fetchSubscribe } from '../redux/selectors/subscribe'
-// import { useDynamicSlice } from '../hooks/dynamic-slice'
 import InfoLayout from '../layouts/InfoLayout'
 
 interface FeedbackField {
@@ -14,9 +11,7 @@ interface FeedbackField {
     type?: string
     autoComplete?: string
     placeholder?: string
-    pattern?: string
     rows?: string
-    required?: boolean
     value: string
     onChange: (e: ChangeEvent<HTMLInputElement>) => void
     error: string | null
@@ -24,10 +19,20 @@ interface FeedbackField {
 
 const feedbackSchema = yup.object<Record<keyof FeedbackPayload, typeof yup>>({
     name: yup.string(),
-    email: yup.string().email('Email not valid').required('Fill in the field'),
-    phone: yup.string(),
+    email: yup.string().test('identifier', 'Fill in e-mail or phone field', function (value) {
+        const { phone } = this.parent
+        if (!phone) return !!value
+        return true
+    }).email('Email not valid'),
+    phone: yup.string().test('identifier', 'Fill in e-mail or phone field', function (value) {
+        const { email } = this.parent
+        if (!email) return !!value
+        return true
+    }).test('phone', 'Phone number not valid', (value?: string) => value ? /\+[0-9\-]*/.test(value) : true),
     body: yup.string().required('Fill in the field')
 }).required()
+
+const defaultErrors: Record<keyof FeedbackPayload, string | null> = { name: null, email: null, phone: null, body: null }
 
 const contactItems: Record<string, { label: string; value: string }[]> = {
     'E-mails': [
@@ -40,21 +45,15 @@ const Contacts: FC = () => {
     const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
 
     const contacted = params?.get('contact_posted') === 'true' || false
-    // const dispatch = useAppDispatch()
-
-    // const { contactUs, resetError } = useDynamicSlice('subscribe', () => import('../redux/slices/subscribe'))
 
     const [data, setData] = useState<FeedbackPayload>({ name: '', email: '', phone: '', body: '' })
-    const defaultErrors: Record<keyof FeedbackPayload, string | null> = { name: null, email: null, phone: null, body: null }
     const [errors, setErrors] = useState<Record<keyof FeedbackPayload, string | null>>(defaultErrors)
-
-    // const { contacted } = useAppSelector(fetchSubscribe)
 
     const fields: Record<keyof FeedbackPayload, FeedbackField> = useMemo(() => Object.entries({
         name: { label: 'Name', component: 'input', type: 'text', autoComplete: 'name', placeholder: 'Enter your name' },
-        email: { label: 'Email', component: 'input', type: 'email', autoComplete: 'email', placeholder: 'johnsmith@mail.com', required: true },
-        phone: { label: 'Phone number', component: 'input', type: 'tel', autoComplete: 'tel', placeholder: '+1', pattern: '+[0-9\-]*' },
-        body: { label: 'Comment', component: 'textarea', placeholder: 'Comment', rows: '10', required: true },
+        email: { label: 'Email', component: 'input', type: 'email', autoComplete: 'email', placeholder: 'johnsmith@mail.com' },
+        phone: { label: 'Phone number', component: 'input', type: 'tel', autoComplete: 'tel', placeholder: '+1' },
+        body: { label: 'Comment', component: 'textarea', placeholder: 'Comment', rows: '10' },
     }).reduce((acc, [param, field]) => ({
         ...acc,
         [param]: ({
@@ -65,32 +64,34 @@ const Contacts: FC = () => {
         })
     }), {} as Record<keyof FeedbackPayload, FeedbackField>), [data, errors])
 
-    // const validateForm = useCallback(async (formData: FeedbackPayload) => {
-    //     try {
-    //         await feedbackSchema.validate(formData, { abortEarly: false })
-    //         return true
-    //     } catch (e: any) {
-    //         console.log({ e })
-    //         setErrors({
-    //             ...errors,
-    //             ...e.inner.reduce((acc: any, error: any) => ({ ...acc, [error.params.path]: error.message }), {})
-    //         })
-    //         return false
-    //     }
-    // }, [errors])
+    const validateForm = useCallback(async (formData: FeedbackPayload) => {
+        try {
+            await feedbackSchema.validate(formData, { abortEarly: false })
+            return true
+        } catch (e: any) {
+            const validationErrors = { ...defaultErrors }
+            e.inner.forEach((error: any) => {
+                validationErrors[error.params.path as keyof FeedbackPayload] = error.message
+            })
+            setErrors(validationErrors)
+            return false
+        }
+    }, [])
 
-    // const onSubmit = useCallback(async () => {
-    //     dispatch(resetError())
-    //     setErrors(defaultErrors)
-    //     const formValid = await validateForm(data)
-    //     if (formValid === true) {
-    //         dispatch(contactUs({ form_type: 'contact', contact: data }))
-    //     }
-    // }, [data, validateForm, dispatch, resetError, contactUs])
+    const formRef = useRef<HTMLFormElement>(null)
+
+    const onSubmit = useCallback(async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        setErrors(defaultErrors)
+        const formValid = await validateForm(data)
+        if (formValid) {
+            formRef.current?.submit()
+        }
+    }, [data, validateForm])
 
     return (
-        <InfoLayout className="contacts container">
-            <div className="contacts__wrap">
+        <InfoLayout className="contacts">
+            <div className="contacts__wrap container">
                 <div className="contacts__info">
                     <div className="contacts__info-top">
                         <h2 className="contacts__title">Contact us</h2>
@@ -119,11 +120,12 @@ const Contacts: FC = () => {
                         </div>
                     ))}
                 </div>
-                {/* <div className="contacts__form"> */}
                 <form
+                    ref={formRef}
                     className="contacts__form"
                     method="POST"
                     action="/contact#ContactForm"
+                    onSubmit={onSubmit}
                 >
                     <input type="hidden" name="form_type" value="contact" />
                     <input type="hidden" name="utf8" value="✓" />
@@ -134,7 +136,7 @@ const Contacts: FC = () => {
                         </div>
                     ) : (<>
                         <div className="contacts__fields">
-                            {Object.entries(fields).map(([param, { label, component, required, error, ...field }]) => {
+                            {Object.entries(fields).map(([param, { label, component, error, ...field }]) => {
                                 const Component = component as ElementType
                                 return (
                                     <div className="contacts__field" data-param={param} key={param}>
@@ -144,7 +146,6 @@ const Contacts: FC = () => {
                                             className={`contacts__field-${component}`}
                                             name={`contact[${param}]`}
                                             {...field}
-                                            {...(required ? { required, 'aria-required': 'true' } : {})}
                                             {...(error ? {
                                                 'aria-invalid': 'true',
                                                 'aria-describedby': `ContactForm-${param}-error`
@@ -162,7 +163,6 @@ const Contacts: FC = () => {
                         <button type="submit" className="contacts__button">Send</button>
                     </>)}
                 </form>
-                {/* </div> */}
             </div>
         </InfoLayout>
     )
