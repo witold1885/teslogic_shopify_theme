@@ -39,7 +39,7 @@ const Manuals: FC = () => {
             <div className="manuals__wrap">
                 <div className={`manuals__title ${!isMobile ? 'animate animate-big' : ''}`}>{custom_title}</div>
                 <div className="manuals__body">
-                    <div className="manuals__menu animate-animate-small">
+                    <div className="manuals__menu animate animate-small">
                         <div className="manuals__menu-title">Select Manuals</div>
                         {!isMobile ? (
                             <div className="manuals__menu-list">
@@ -62,24 +62,15 @@ const Manuals: FC = () => {
                             />
                         )}
                     </div>
-                    {/* <div className="manuals__download">
-                        <div className="manuals__download-title">Select Manuals</div>
-                        <Dropdown
-                            theme={theme}
-                            placeholder="Select model"
-                            options={custom_menu?.map(({ title }) => ({ label: title as string, value: title as string })) || []}
-                            onSelect={(model) => setSelectedMenuItem(model)}
-                        />
-                    </div> */}
                     {content && (
                         <div className="manuals__content">
-                            <div className="manuals__content-title animate-animate-small">{content.title}</div>
+                            <div className="manuals__content-title animate animate-small">{content.title}</div>
                             {content.links.length !== 0 && (
                                 <div className="manuals__content-links">
-                                    <div className="manuals__content-links-title animate-animate-small">PDF Manuals:</div>
+                                    <div className="manuals__content-links-title animate animate-small">PDF Manuals:</div>
                                     <div className="manuals__content-links-items">
                                         {content.links.map(({ text, href }, index) => (
-                                            <a href={href} className="manuals__content-links-item animate-animate-small" key={`link-${index}`}>
+                                            <a href={href} className="manuals__content-links-item animate animate-small" key={`link-${index}`}>
                                                 <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
                                                 <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
                                             </a>
@@ -89,10 +80,10 @@ const Manuals: FC = () => {
                             )}
                             {content.videos.length !== 0 && (
                                 <div className="manuals__content-videos">
-                                    <div className="manuals__content-videos-title animate-animate-small">Video Installation Guides:</div>
+                                    <div className="manuals__content-videos-title animate animate-small">Video Installation Guides:</div>
                                     <div className="manuals__content-videos-items">
                                         {content.videos.map(({ title, src }, index) => (
-                                            <div className="manuals__content-videos-item animate-animate-small" key={`video-${index}`}>
+                                            <div className="manuals__content-videos-item animate animate-small" key={`video-${index}`}>
                                                 <iframe
                                                     width="1280"
                                                     height="720"
