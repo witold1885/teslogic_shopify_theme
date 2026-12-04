@@ -2,7 +2,7 @@
 
 {% render 'seo-manuals' %}
 
-{{ 'react-style-Manuals-BNjiV6Yx.css' | asset_url | stylesheet_tag }}
+{{ 'react-style-Manuals-B12rHj5L.css' | asset_url | stylesheet_tag }}
 
 {%- capture localization_country -%}
   {% render 'country-json', country: localization.country %}
@@ -31,6 +31,7 @@
       country: {{ localization_country }},
       main_menu: {{ main_menu }},
       footer_menu: [],
+      custom_title: manuals[slug]?.title || null,
       custom_menu: manuals[slug]?.menu || [],
       custom_data: { theme, contents: manuals[slug]?.contents || [] }
     },

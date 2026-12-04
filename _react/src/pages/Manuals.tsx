@@ -1,9 +1,10 @@
 import { useState, useMemo, type FC, type ReactNode } from 'react'
+import type { MenuItem } from '../types/shopify'
 import '../assets/styles/manuals.scss'
 import { mountForShopify } from './mount'
 import { useAppSelector } from '../redux/hooks'
 import { fetchContent } from '../redux/selectors/content'
-import type { MenuItem } from '../types/shopify'
+import InfoLayout from '../layouts/InfoLayout'
 import Icon from '../components/Common/Icon'
 
 interface ManualContent {
@@ -19,7 +20,7 @@ const pdfIcon = (
 )
 
 const Manuals: FC = () => {
-    const { custom_menu, custom_data } = useAppSelector(fetchContent)
+    const { custom_title, custom_menu, custom_data } = useAppSelector(fetchContent)
     
     const [selectedMenuItem, setSelectedMenuItem] = useState<ReactNode | null>((custom_menu?.[0] as MenuItem)?.title || null)
 
@@ -28,9 +29,9 @@ const Manuals: FC = () => {
     ) || null, [selectedMenuItem])
 
     return (
-        <div className={`manuals ${custom_data?.theme || 'light'}`}>
+        <InfoLayout className={`manuals ${custom_data?.theme || 'light'}`}>
             <div className="manuals__wrap">
-                <div className="manuals__title">Screenmate Dash Manuals</div>
+                <div className="manuals__title">{custom_title}</div>
                 <div className="manuals__body">
                     <div className="manuals__menu">
                         <div className="manuals__menu-title">Select Manuals</div>
@@ -85,7 +86,7 @@ const Manuals: FC = () => {
                     )}
                 </div>
             </div>
-        </div>
+        </InfoLayout>
     )
 }
 
