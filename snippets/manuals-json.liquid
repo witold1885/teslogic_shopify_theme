@@ -3,18 +3,228 @@
         {%- capture manuals_menu -%}
             {% render 'menu-json', menu_handle: 'manuals-menu' %}
         {%- endcapture -%}
-        "menu": {{ manuals_menu }}
+        "menu": {{ manuals_menu }},
+        "contents": [
+            {
+                "title": "Tesla Model 3 ('17-18)",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>('17-18)",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_17-20_US_Spec.pdf?v=1764764827"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate Dash Installation Guide | Tesla Model 3 (2018–20)",
+                    "src": "https://www.youtube.com/embed/iH_di0LfXzw"
+                }, {
+                    "title": "Screenmate Dash Installation Guide | Wireless Charger",
+                    "src": "https://www.youtube.com/embed/I3RlExqAi5w"
+                }]
+            },
+            {
+                "title": "Tesla Model 3 ('19-20 US Spec)",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>('19-20 US Spec)",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_17-20_US_Spec.pdf?v=1764764827"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate Dash Installation Guide | Tesla Model 3 (2018–20)",
+                    "src": "https://www.youtube.com/embed/iH_di0LfXzw"
+                }, {
+                    "title": "Screenmate Dash Installation Guide | Wireless Charger",
+                    "src": "https://www.youtube.com/embed/I3RlExqAi5w"
+                }]
+            },
+            {
+                "title": "Tesla Model 3 ('19-20 non-US Spec)",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>('19-20 non-US Spec)",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_19-20_non-US_Spec.pdf?v=1764764827"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate Dash Installation Guide | Wireless Charger",
+                    "src": "https://www.youtube.com/embed/I3RlExqAi5w"
+                }]
+            },
+            {
+                "title": "Tesla Model 3 ('21+)",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>('21+)",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_21_Highland_Y_All.pdf?v=1764764828"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate Dash Installation Guide | Tesla Model 3 (2021+)",
+                    "src": "https://www.youtube.com/embed/iCKNAsNVlRk"
+                }, {
+                    "title": "Screenmate Dash Installation Guide | Wireless Charger",
+                    "src": "https://www.youtube.com/embed/I3RlExqAi5w"
+                }]
+            },
+            {
+                "title": "Tesla Model Y (All)",
+                "links": [{
+                    "text": "User's Manual for Tesla Model Y<br>(All)",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_21_Highland_Y_All.pdf?v=1764764828"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate Dash Installation Guide | Tesla Model Y",
+                    "src": "https://www.youtube.com/embed/C5dARhY-NnM"
+                }, {
+                    "title": "Screenmate Dash Installation Guide | Wireless Charger",
+                    "src": "https://www.youtube.com/embed/I3RlExqAi5w"
+                }]
+            },
+            {
+                "title": "Tesla Model 3 Highland",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>Highland",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Dash_For_Tesla_Model_3_21_Highland_Y_All.pdf?v=1764764828"
+                }],
+                "videos": []
+            }
+		]
     },
     "pro-manuals": {
         {%- capture manuals_pro_menu -%}
             {% render 'menu-json', menu_handle: 'manuals-pro-menu' %}
         {%- endcapture -%}
-        "menu": {{ manuals_pro_menu }}
+        "menu": {{ manuals_pro_menu }},
+        "contents": [
+            {
+                "title": "Model 3/Y with Intel MCU",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3/Y<br>with Intel MCU",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Powermate_for_Model_3_Y_with_Intel_MCU.pdf?v=1764764826"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": []
+            },
+            {
+                "title": "Model 3 with Ryzen MCU",
+                "links": [{
+                    "text": "User's Manual for Tesla Model 3<br>with Ryzen MCU",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Powermate_for_Model_3_with_Ryzen_MCU.pdf?v=1764764827"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": []
+            },
+            {
+                "title": "Model Y with Ryzen MCU",
+                "links": [{
+                    "text": "User's Manual for Tesla Model Y<br>with Ryzen MCU",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Powermate_for_Model_Y_with_Ryzen_MCU.pdf?v=1764764828"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": []
+            },
+            {
+                "title": "Highland/Juniper with Ryzen MCU",
+                "links": [{
+                    "text": "User's Manual for Highland/<br> Juniper with Ryzen MCU",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Model_3_Y_with_Ryzen_MCU_and_HW4.0.pdf?v=1769080884"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": []
+            }
+		]
     },
     "one-manuals": {
         {%- capture manuals_one_menu -%}
             {% render 'menu-json', menu_handle: 'manuals-one-menu' %}
         {%- endcapture -%}
-        "menu": {{ manuals_one_menu }}
+        "menu": {{ manuals_one_menu }},
+        "contents": [
+            {
+                "title": "Model 3 ('17-20)",
+                "links": [{
+                    "text": "User's Manual for Model 3 ('17-20)",
+                    "file": "screenmate-manual-model-3-17-20.pdf"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate ONE Installation Guide | Tesla Model 3 ('17-20)",
+                    "src": "https://www.youtube.com/embed/k1Ho2y8Hm8E?list=PLO_SsfaODIeQC4PNkwnvrd7LcaPC-sK2d"
+                }]
+            },
+            {
+                "title": "Model 3 ('21-23)",
+                "links": [{
+                    "text": "User's Manual for Model 3 ('21-23)",
+                    "file": "screenmate-manual-model-3-21-23.pdf"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate ONE Installation Guide | Tesla Model 3 ('21-23)",
+                    "src": "https://www.youtube.com/embed/ou5mLsP03Lc?list=PLO_SsfaODIeQC4PNkwnvrd7LcaPC-sK2d"
+                }]
+            },
+            {
+                "title": "HIghland / Juniper",
+                "links": [{
+                    "text": "User's Manual for HIghland / Juniper",
+                    "file": "screenmate-manual-model-3-highland-model-y-juniper.pdf"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate ONE Installation Guide | Tesla Model 3 HIghland & Model Y Juniper",
+                    "src": "https://www.youtube.com/embed/0-4Q7ffXU1M?list=PLO_SsfaODIeQC4PNkwnvrd7LcaPC-sK2d"
+                }]
+            },
+            {
+                "title": "Model Y ('20-24)",
+                "links": [{
+                    "text": "User's Manual for Model Y ('20-24)",
+                    "file": "screenmate-manual-model-y-20-24.pdf"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate ONE Installation Guide | Tesla Model Y",
+                    "src": "https://www.youtube.com/embed/XqyZ1priq9o?list=PLO_SsfaODIeQC4PNkwnvrd7LcaPC-sK2d"
+                }]
+            },
+            {
+                "title": "Model S ('21+) / Model X ('21+)",
+                "links": [{
+                    "text": "User's Manual for Model S ('21+) / Model X ('21+)",
+                    "file": "screenmate-manual-model-s-21plus-model-x-21plus.pdf"
+                }, {
+                    "text": "User's Manual for Screenmate<br>Wireless Charger",
+                    "href": "https://cdn.shopify.com/s/files/1/0792/5163/6443/files/Wireless_Charger.pdf?v=1764764827"
+                }],
+                "videos": [{
+                    "title": "Screenmate ONE Installation Guide | Tesla Model S & Model X",
+                    "src": "https://www.youtube.com/embed/85GPK1ZuIDQ?list=PLO_SsfaODIeQC4PNkwnvrd7LcaPC-sK2d"
+                }]
+            }
+		]
     }
 }

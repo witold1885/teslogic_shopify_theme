@@ -59,6 +59,7 @@ declare global {
                 main_menu: MenuItem[]
                 footer_menu: MenuItem[]
                 custom_menu?: MenuItem[]
+                custom_data?: Record<string, any>
                 features?: Record<string, Blog>
                 videos?: Video[]
             }

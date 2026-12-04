@@ -6,6 +6,7 @@ export interface ContentState {
     main_menu?: MenuItem[]
     footer_menu?: MenuItem[]
     custom_menu?: MenuItem[]
+    custom_data?: Record<string, any>
     features?: Record<string, Blog>
     videos?: Video[]
     loading: boolean
@@ -18,6 +19,7 @@ export const initialState: ContentState = {
     main_menu: [],
     footer_menu: [],
     custom_menu: [],
+    custom_data: {},
     features: {},
     videos: [],
     loading: false,

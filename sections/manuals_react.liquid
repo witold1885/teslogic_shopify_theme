@@ -24,14 +24,15 @@
   {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
   const manuals = {{ manuals }}
   const slug = '{{ page.handle }}'
-  console.log({ slug, manuals: manuals[slug] })
+  const theme = slug === 'manuals' ? 'light' : 'dark'
   window.ShopifyReactData = {
     publicPath: "{{ 'react-marker.txt' | asset_url | split: 'react-marker.txt' | first | append: '?v=' | append: cache_buster }}",
     content: {
       country: {{ localization_country }},
       main_menu: {{ main_menu }},
       footer_menu: [],
-      custom_menu: manuals[slug]?.menu || []
+      custom_menu: manuals[slug]?.menu || [],
+      custom_data: { theme, contents: manuals[slug]?.contents || [] }
     },
     cart: {{ cart }}
   }
