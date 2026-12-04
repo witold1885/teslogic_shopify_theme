@@ -58,6 +58,7 @@ declare global {
                 country: Country
                 main_menu: MenuItem[]
                 footer_menu: MenuItem[]
+                custom_menu?: MenuItem[]
                 features?: Record<string, Blog>
                 videos?: Video[]
             }

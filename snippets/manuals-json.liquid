@@ -1,0 +1,20 @@
+{
+    "manuals": {
+        {%- capture manuals_menu -%}
+            {% render 'menu-json', menu_handle: 'manuals-menu' %}
+        {%- endcapture -%}
+        "menu": {{ manuals_menu }}
+    },
+    "pro-manuals": {
+        {%- capture manuals_pro_menu -%}
+            {% render 'menu-json', menu_handle: 'manuals-pro-menu' %}
+        {%- endcapture -%}
+        "menu": {{ manuals_pro_menu }}
+    },
+    "one-manuals": {
+        {%- capture manuals_one_menu -%}
+            {% render 'menu-json', menu_handle: 'manuals-one-menu' %}
+        {%- endcapture -%}
+        "menu": {{ manuals_one_menu }}
+    }
+}

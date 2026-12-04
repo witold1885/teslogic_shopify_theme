@@ -1,0 +1,109 @@
+@use 'flexbox' as flexbox;
+@use 'fonts' as fonts;
+@use 'layout' as layout;
+@use 'text' as text;
+@use 'mixins' as *;
+
+body {
+    background-color: #FFF;
+}
+
+.manuals {
+    @extend %container, %flex-column, %gap-48;
+    @include res-desktop(padding, 32px, 0, 152px);
+	margin: 0 auto;
+    background-color: #FFF;
+    color: #000;
+
+    &__title {
+        @extend %font-manrope-52, %font-500;
+    }
+
+    &__body {
+        @extend %flex, %gap-48;
+    }
+
+    &__menu, &__content {
+
+        &-title {
+            @extend %font-manrope, %font-500, %text-black;
+            @include text(32px, 40px);
+        }
+    }
+
+    &__menu {
+        @extend %flex-column, %gap-32;
+        @include res-desktop(width, 330px);
+        @include res-desktop(padding, 36px, 40px, 48px);
+        @include res-desktop(border-radius, 24px);
+        background: #F6F6F6;
+
+        &-list {
+            @extend %flex-column, %gap-36;
+        }
+
+        &-item {
+            @extend %font-manrope-18, %font-500, %cursor-pointer;
+            color: #888;
+
+            &.active {
+                color: #000;
+                cursor: default;
+            }
+        }
+    }
+
+    &__content {
+        @extend %flex-column, %gap-36;
+        @include res-desktop(margin-top, 36px);
+
+        &-links, &-videos {
+            @extend %flex-column;
+
+            &-title {
+                @extend %font-manrope-24, %font-500, %text-black;
+            }
+        }
+
+        &-links {
+            @extend %gap-20;
+
+            &-items {
+                @extend %flex-wrap;
+                @include res-desktop(gap, 80px);
+            }
+
+            &-item {
+                @extend %flex-start-center, %gap-12;
+
+                &-icon {
+                    @include block(36px, 48px);
+                }
+
+                &-text {
+                    @extend %font-manrope-18;
+                    color: #1657FC;
+                }
+            }
+        }
+
+        &-videos {
+            @extend %gap-24;
+
+            &-items {
+                @extend %flex-column, %gap-24;
+            }
+
+            &-item {
+                @extend %overflow-hidden;
+                @include block-desktop(808px, 453px);
+                @include res-desktop(border-radius, 40px);
+                border: 1px solid #E6E6E6;
+
+                & iframe {
+                    @extend %w-full, %h-full;
+                }
+            }
+        }
+    }
+}

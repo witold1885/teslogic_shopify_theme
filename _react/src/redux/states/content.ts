@@ -5,6 +5,7 @@ export interface ContentState {
     regions?: Region[]
     main_menu?: MenuItem[]
     footer_menu?: MenuItem[]
+    custom_menu?: MenuItem[]
     features?: Record<string, Blog>
     videos?: Video[]
     loading: boolean
@@ -16,6 +17,7 @@ export const initialState: ContentState = {
     regions: [],
     main_menu: [],
     footer_menu: [],
+    custom_menu: [],
     features: {},
     videos: [],
     loading: false,

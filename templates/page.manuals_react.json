@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "manuals_react": {
+      "type": "manuals_react",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "manuals_react"
+  ]
+}

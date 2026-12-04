@@ -1,0 +1,39 @@
+<div id="react-manuals-root"></div>
+
+{% render 'seo-manuals' %}
+
+{{ 'react-style-Manuals-dwArcMqC.css' | asset_url | stylesheet_tag }}
+
+{%- capture localization_country -%}
+  {% render 'country-json', country: localization.country %}
+{%- endcapture -%}
+
+{%- capture main_menu -%}
+  {% render 'menu-json', menu_handle: 'main-menu' %}
+{%- endcapture -%}
+
+{%- capture cart -%}
+  {% render 'cart-json' %}
+{%- endcapture -%}
+
+{%- capture manuals -%}
+  {% render 'manuals-json' %}
+{%- endcapture -%}
+
+<script>
+  {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
+  const manuals = {{ manuals }}
+  const slug = {{ page.handle }}
+  window.ShopifyReactData = {
+    publicPath: "{{ 'react-marker.txt' | asset_url | split: 'react-marker.txt' | first | append: '?v=' | append: cache_buster }}",
+    content: {
+      country: {{ localization_country }},
+      main_menu: {{ main_menu }},
+      footer_menu: [],
+      custom_menu: manuals[slug]?.menu || []
+    },
+    cart: {{ cart }}
+  }
+</script>
+
+<script src="{{ 'Manuals.js' | asset_url }}" type="module" defer></script>
