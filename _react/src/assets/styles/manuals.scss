@@ -6,18 +6,24 @@
 
 body {
     background-color: #FFF;
+
+    &:has(.dark) {
+        background-color: #000;
+    }
 }
 
 .manuals {
-    @extend %container, %flex-column, %gap-48;
-    @include res-desktop(padding, 32px, 0, 152px);
-	margin: 0 auto;
     background-color: #FFF;
     color: #000;
 
     &.dark {
         background-color: #101010;
         color: #FFF;
+    }
+
+    &__wrap {
+        @extend %container, %flex-column, %gap-48;
+        @include res-desktop(padding, 32px, 0, 152px);
     }
 
     &__title {

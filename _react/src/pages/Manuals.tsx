@@ -29,59 +29,61 @@ const Manuals: FC = () => {
 
     return (
         <div className={`manuals ${custom_data?.theme || 'light'}`}>
-            <div className="manuals__title">Screenmate Dash Manuals</div>
-            <div className="manuals__body">
-                <div className="manuals__menu">
-                    <div className="manuals__menu-title">Select Manuals</div>
-                    <div className="manuals__menu-list">
-                        {custom_menu?.map(({ title }, index) => (
-                            <div
-                                key={`menu-item-${index}`}
-                                className={`manuals__menu-item ${selectedMenuItem === title ? 'active' : ''}`}
-                                onClick={() => setSelectedMenuItem(title)}
-                            >
-                                {title}
-                            </div>
-                        ))}
+            <div className="manuals__wrap">
+                <div className="manuals__title">Screenmate Dash Manuals</div>
+                <div className="manuals__body">
+                    <div className="manuals__menu">
+                        <div className="manuals__menu-title">Select Manuals</div>
+                        <div className="manuals__menu-list">
+                            {custom_menu?.map(({ title }, index) => (
+                                <div
+                                    key={`menu-item-${index}`}
+                                    className={`manuals__menu-item ${selectedMenuItem === title ? 'active' : ''}`}
+                                    onClick={() => setSelectedMenuItem(title)}
+                                >
+                                    {title}
+                                </div>
+                            ))}
+                        </div>
                     </div>
+                    {content && (
+                        <div className="manuals__content">
+                            <div className="manuals__content-title">{content.title}</div>
+                            {content.links.length !== 0 && (
+                                <div className="manuals__content-links">
+                                    <div className="manuals__content-links-title">PDF Manuals:</div>
+                                    <div className="manuals__content-links-items">
+                                        {content.links.map(({ text, href }, index) => (
+                                            <a href={href} className="manuals__content-links-item" key={`link-${index}`}>
+                                                <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
+                                                <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                            {content.videos.length !== 0 && (
+                                <div className="manuals__content-videos">
+                                    <div className="manuals__content-videos-title">Video Installation Guides:</div>
+                                    <div className="manuals__content-videos-items">
+                                        {content.videos.map(({ title, src }, index) => (
+                                            <div className="manuals__content-videos-item" key={`video-${index}`}>
+                                                <iframe
+                                                    width="1280"
+                                                    height="720"
+                                                    {...{src, title}}
+                                                    frameBorder="0"
+                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                    allowFullScreen
+                                                />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
-                {content && (
-                    <div className="manuals__content">
-                        <div className="manuals__content-title">{content.title}</div>
-                        {content.links.length !== 0 && (
-                            <div className="manuals__content-links">
-                                <div className="manuals__content-links-title">PDF Manuals:</div>
-                                <div className="manuals__content-links-items">
-                                    {content.links.map(({ text, href }, index) => (
-                                        <a href={href} className="manuals__content-links-item" key={`link-${index}`}>
-                                            <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
-                                            <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                        {content.videos.length !== 0 && (
-                            <div className="manuals__content-videos">
-                                <div className="manuals__content-videos-title">Video Installation Guides:</div>
-                                <div className="manuals__content-videos-items">
-                                    {content.videos.map(({ title, src }, index) => (
-                                        <div className="manuals__content-videos-item" key={`video-${index}`}>
-                                            <iframe
-                                                width="1280"
-                                                height="720"
-                                                {...{src, title}}
-                                                frameBorder="0"
-                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                allowFullScreen
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                )}
             </div>
         </div>
     )
