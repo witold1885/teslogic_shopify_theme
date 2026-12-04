@@ -22,28 +22,40 @@ body {
     }
 
     &__wrap {
-        @extend %container, %flex-column, %gap-48;
+        @extend %container, %flex-column, %gap-48, %mob\:gap-40;
         @include res-desktop(padding, 148px, 0, 152px);
+
+        @include mobile() {
+            @include res-mobile(padding, 96px, 0, 180px);
+        }
     }
 
     &__title {
-        @extend %font-manrope-52, %font-500;
+        @extend %mob\:w-full, %font-manrope-52, %font-500;
+
+        @include mobile() {
+            @include text-mobile(32px, 40px);
+        }
     }
 
     &__body {
-        @extend %flex, %gap-48;
+        @extend %flex-between-start, %gap-48, %mob\:flex-column, %mob\:gap-36;
     }
 
     &__menu, &__content {
 
         &-title {
             @extend %font-manrope, %font-500;
-            @include text(32px, 40px);
+            @include text-desktop(32px, 40px);
+
+            @include mobile() {
+                @include text-mobile(24px, 32px);
+            }
         }
     }
 
     &__menu {
-        @extend %flex-column, %gap-32;
+        @extend %flex-column, %gap-32, %mob\:hidden;
         @include res-desktop(width, 330px);
         @include res-desktop(padding, 36px, 40px, 48px);
         @include res-desktop(border-radius, 24px);
@@ -72,15 +84,116 @@ body {
         }
     }
 
+    &__download {
+        @extend %hidden, %mob\:block, %mob\:w-full;
+
+        &-title {
+            @extend %mob\:font-manrope-24, %mob\:font-500;
+
+            @include mobile() {
+                @include res-mobile(margin-bottom, 12px);
+            }
+        }
+
+        &-select {
+            @extend %mob\:w-full, %mob\:flex-start-center, %mob\:relative;
+
+            @include mobile() {
+                @include res-mobile(height, 56px);
+                @include res-mobile(padding, 0, 20px);
+                @include res-mobile(border-radius, 8px);
+                background: #F6F6F6;
+
+                .dark & {
+                    background: #262626;
+                }
+            }
+
+            &-dropdown {
+                @extend %mob\:w-full, %mob\:flex-column, %mob\:gap-20, %mob\:absolute;
+
+                @include mobile() {
+                    @include res-mobile(padding, 20px);
+                    @include res-mobile(border-radius, 8px);
+                    z-index: 2;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    background: #F4F6FA;
+                    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+
+                    .dark & {
+                        background: #262626;
+		                box-shadow: 0 64px 64px 0 rgba(0, 0, 0, 0.04);
+                    }
+                }
+
+                &-select {
+                    @extend %mob\:w-full, %mob\:flex-between-center, %mob\:cursor-pointer;
+                }
+
+                &-item {
+                    @extend %mob\:flex-between-center, %mob\:font-manrope, %mob\:cursor-pointer;
+
+                    @include mobile() {
+                        @include text-mobile(16px, 20px);
+                        color: #0F0F0F;
+
+                        &.active {
+                            color: #000;
+                        }
+
+                        .dark & {
+                            color: #888;
+
+                            &.active {
+                                color: #FFF;
+                            }
+                        }
+
+                        & img {
+                            @include square-mobile(24px);
+                        }
+                    }
+                }
+            }
+
+            &-value {
+                @extend %mob\:font-manrope;
+
+                @include mobile() {
+                    @include res-mobile(margin-right, 20px);
+                    @include text-mobile(16px, 20px);
+                    color: #9FA1A8;
+
+                    .dark & {
+                        color: #FFF;
+                    }
+                }
+            }
+
+            &-arrow {
+
+                @include mobile() {
+                    @include block-mobile(12px, 20px);
+                }
+            }
+        }
+    }
+
     &__content {
         @extend %flex-column, %gap-36;
         @include res-desktop(margin-top, 36px);
+
+        @include mobile() {
+            margin-top: 0;
+        }
 
         &-links, &-videos {
             @extend %flex-column;
 
             &-title {
-                @extend %font-manrope-24, %font-500;
+                @extend %font-manrope-24, %mob\:font-manrope-18, %font-500;
             }
         }
 
@@ -88,7 +201,7 @@ body {
             @extend %gap-20;
 
             &-items {
-                @extend %flex-wrap;
+                @extend %flex-wrap, %mob\:flex-column, %mob\:gap-24;
                 @include res-desktop(gap, 80px);
             }
 
@@ -98,21 +211,29 @@ body {
                 text-decoration: none;
 
                 &-icon {
-                    @include block(36px, 48px);
+                    @include block-desktop(36px, 48px);
+
+                    @include mobile() {
+                        @include block-mobile(30px, 40px);
+                    }
                 }
 
                 &-text {
                     @extend %font-manrope-18;
                     color: #1657FC;
+
+                    @include mobile() {
+                        @include text-mobile(16px, 20px);
+                    }
                 }
             }
         }
 
         &-videos {
-            @extend %gap-24;
+            @extend %gap-24, %mob\:gap-16;
 
             &-items {
-                @extend %flex-column, %gap-24;
+                @extend %flex-column, %gap-24, %mob\:gap-16;
             }
 
             &-item {
@@ -120,6 +241,11 @@ body {
                 @include block-desktop(808px, 453px);
                 @include res-desktop(border-radius, 40px);
                 border: 1px solid #E6E6E6;
+
+                @include mobile() {
+                    @include block-mobile(350px, 196px);
+                    @include res-mobile(border-radius, 24px);
+                }
 
                 .dark & {
                     border: none;

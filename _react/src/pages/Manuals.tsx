@@ -19,6 +19,27 @@ const pdfIcon = (
     </svg>
 )
 
+const chevronBlack = (
+    <svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.66833 6.95742C1.55587 6.85541 1.41904 6.79961 1.26465 6.80002C1.10278 6.80045 0.958678 6.85988 0.840968 6.97089M1.66833 6.95742L0.840969 6.97089L0.977479 7.11564L0.840968 6.97089M1.66833 6.95742L1.67037 6.95844L1.69268 6.98019L5.92806 11.1097L10.1626 6.98101C10.2794 6.86464 10.4247 6.80045 10.5901 6.80045C10.7559 6.80045 10.9015 6.86499 11.0185 6.98197C11.1355 7.09895 11.2 7.24456 11.2 7.41039C11.2 7.56924 11.1449 7.71238 11.032 7.82525L11.0321 7.82526L11.0301 7.82713L6.36902 12.3653C6.24872 12.4851 6.09746 12.5458 5.92762 12.5458C5.75784 12.5458 5.60662 12.4852 5.48634 12.3654L0.825318 7.8409L0.820066 7.8358L0.8152 7.83033C0.708319 7.7102 0.655249 7.56432 0.655249 7.40339C0.655249 7.23504 0.718385 7.08649 0.840968 6.97089M1.66833 6.95742L0.840968 6.97089" fill="black" stroke="black" strokeWidth="0.4" />
+    </svg>
+)
+
+const chevronWhite = (
+    <svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.26465 6.79982C1.10278 6.80025 0.958528 6.85971 0.84082 6.97071C0.71825 7.0863 0.655288 7.235 0.655273 7.40333C0.655273 7.56425 0.70856 7.70996 0.81543 7.83009L0.820313 7.83595L0.825195 7.84083L5.48731 12.3662C5.60745 12.4854 5.75837 12.5459 5.92773 12.5459C6.09711 12.5459 6.24803 12.4854 6.36816 12.3662L11.0303 7.82716L11.0322 7.8252C11.145 7.71235 11.2002 7.56896 11.2002 7.41017C11.2001 7.24455 11.1353 7.09931 11.0186 6.98243C10.9016 6.86545 10.7557 6.80079 10.5898 6.80079C10.4248 6.80085 10.2807 6.86545 10.1641 6.98145L10.1631 6.98048L5.92773 11.1094L1.69434 6.98243C1.69257 6.98066 1.69025 6.97832 1.68848 6.97657L1.66992 6.95802L1.66113 6.95411C1.54974 6.85532 1.41647 6.79941 1.26465 6.79982Z" fill="white" stroke="white" strokeWidth="0.4"/>
+    </svg>
+)
+
+const chevronIcon = (theme: string) => theme === 'light' ? chevronBlack : chevronWhite
+
+const selectedIcon = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="11" stroke="#25CB55" strokeWidth="2"/>
+        <path d="M6.75 12L10.25 15.75L17.25 8.25" stroke="#25CB55" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+)
+
 const Manuals: FC = () => {
     const { custom_title, custom_menu, custom_data } = useAppSelector(fetchContent)
     
@@ -33,9 +54,9 @@ const Manuals: FC = () => {
     return (
         <InfoLayout className={`manuals ${theme}`} theme={theme}>
             <div className="manuals__wrap">
-                <div className="manuals__title">{custom_title}</div>
+                <div className="manuals__title animate animate-big">{custom_title}</div>
                 <div className="manuals__body">
-                    <div className="manuals__menu">
+                    <div className="manuals__menu animate-animate-small">
                         <div className="manuals__menu-title">Select Manuals</div>
                         <div className="manuals__menu-list">
                             {custom_menu?.map(({ title }, index) => (
@@ -49,15 +70,40 @@ const Manuals: FC = () => {
                             ))}
                         </div>
                     </div>
+                    <div className="manuals__download">
+                        <div className="manuals__download-title">Select Manuals</div>
+                        <div className="manuals__download-select">
+                            <div className="manuals__download-select-dropdown-select manuals__download-selected">
+                                <span className="manuals__download-select-value">Select model</span>
+                                <Icon className="manuals__download-select-arrow" svg={chevronIcon(theme)} />
+                            </div>
+                            <div className="manuals__download-select-dropdown">
+                                <div className="manuals__download-select-dropdown-select">
+                                    <span className="manuals__download-select-value">Select model</span>
+                                    <Icon className="manuals__download-select-arrow" svg={chevronIcon(theme)} />
+                                </div>
+                                {custom_menu?.map(({ title }, index) => (
+                                    <div
+                                        key={`dropdown-item-${index}`}
+                                        className="manuals__download-select-dropdown-item"
+                                        onClick={() => setSelectedMenuItem(title)}
+                                    >
+                                        {title}
+                                        {selectedMenuItem === title && <Icon svg={selectedIcon} />}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
                     {content && (
                         <div className="manuals__content">
-                            <div className="manuals__content-title">{content.title}</div>
+                            <div className="manuals__content-title animate-animate-small">{content.title}</div>
                             {content.links.length !== 0 && (
                                 <div className="manuals__content-links">
-                                    <div className="manuals__content-links-title">PDF Manuals:</div>
+                                    <div className="manuals__content-links-title animate-animate-small">PDF Manuals:</div>
                                     <div className="manuals__content-links-items">
                                         {content.links.map(({ text, href }, index) => (
-                                            <a href={href} className="manuals__content-links-item" key={`link-${index}`}>
+                                            <a href={href} className="manuals__content-links-item animate-animate-small" key={`link-${index}`}>
                                                 <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
                                                 <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
                                             </a>
@@ -67,10 +113,10 @@ const Manuals: FC = () => {
                             )}
                             {content.videos.length !== 0 && (
                                 <div className="manuals__content-videos">
-                                    <div className="manuals__content-videos-title">Video Installation Guides:</div>
+                                    <div className="manuals__content-videos-title animate-animate-small">Video Installation Guides:</div>
                                     <div className="manuals__content-videos-items">
                                         {content.videos.map(({ title, src }, index) => (
-                                            <div className="manuals__content-videos-item" key={`video-${index}`}>
+                                            <div className="manuals__content-videos-item animate-animate-small" key={`video-${index}`}>
                                                 <iframe
                                                     width="1280"
                                                     height="720"
