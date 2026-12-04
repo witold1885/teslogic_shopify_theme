@@ -23,7 +23,7 @@ body {
 
     &__wrap {
         @extend %container, %flex-column, %gap-48;
-        @include res-desktop(padding, 32px, 0, 152px);
+        @include res-desktop(padding, 148px, 0, 152px);
     }
 
     &__title {

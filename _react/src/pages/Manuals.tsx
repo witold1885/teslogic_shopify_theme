@@ -24,12 +24,14 @@ const Manuals: FC = () => {
     
     const [selectedMenuItem, setSelectedMenuItem] = useState<ReactNode | null>((custom_menu?.[0] as MenuItem)?.title || null)
 
+    const theme = useMemo(() => custom_data?.theme || 'light', [custom_data])
+
     const content: ManualContent | null = useMemo(() => (custom_data?.contents as ManualContent[])?.find(
         ({ title }) => title === selectedMenuItem
-    ) || null, [selectedMenuItem])
+    ) || null, [custom_data, selectedMenuItem])
 
     return (
-        <InfoLayout className={`manuals ${custom_data?.theme || 'light'}`}>
+        <InfoLayout className={`manuals ${theme}`} theme={theme}>
             <div className="manuals__wrap">
                 <div className="manuals__title">{custom_title}</div>
                 <div className="manuals__body">
