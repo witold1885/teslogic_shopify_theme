@@ -15,6 +15,11 @@ body {
     background-color: #FFF;
     color: #000;
 
+    &.dark {
+        background-color: #101010;
+        color: #FFF;
+    }
+
     &__title {
         @extend %font-manrope-52, %font-500;
     }
@@ -26,7 +31,7 @@ body {
     &__menu, &__content {
 
         &-title {
-            @extend %font-manrope, %font-500, %text-black;
+            @extend %font-manrope, %font-500;
             @include text(32px, 40px);
         }
     }
@@ -38,6 +43,10 @@ body {
         @include res-desktop(border-radius, 24px);
         background: #F6F6F6;
 
+        .dark & {
+            background: #171717;
+        }
+
         &-list {
             @extend %flex-column, %gap-36;
         }
@@ -47,8 +56,12 @@ body {
             color: #888;
 
             &.active {
-                color: #000;
                 cursor: default;
+                color: #000;
+
+                .dark & {
+                    color: #FFF;
+                }
             }
         }
     }
@@ -61,7 +74,7 @@ body {
             @extend %flex-column;
 
             &-title {
-                @extend %font-manrope-24, %font-500, %text-black;
+                @extend %font-manrope-24, %font-500;
             }
         }
 
@@ -101,6 +114,10 @@ body {
                 @include block-desktop(808px, 453px);
                 @include res-desktop(border-radius, 40px);
                 border: 1px solid #E6E6E6;
+
+                .dark & {
+                    border: none;
+                }
 
                 & iframe {
                     @extend %w-full, %h-full;
