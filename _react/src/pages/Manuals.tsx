@@ -39,10 +39,10 @@ const Manuals: FC = () => {
             <div className="manuals__wrap">
                 <div className={`manuals__title ${!isMobile ? 'animate animate-big' : ''}`}>{custom_title}</div>
                 <div className="manuals__body">
-                    <div className="manuals__menu animate animate-small">
-                        <div className="manuals__menu-title">Select Manuals</div>
+                    <div className="manuals__menu">
+                        <div className="manuals__menu-title animate animate-small">Select Manuals</div>
                         {!isMobile ? (
-                            <div className="manuals__menu-list">
+                            <div className="manuals__menu-list animate animate-small">
                                 {custom_menu?.map(({ title }, index) => (
                                     <div
                                         key={`menu-item-${index}`}
@@ -56,6 +56,7 @@ const Manuals: FC = () => {
                         ) : (
                             <Dropdown
                                 theme={theme}
+                                className="animate animate-small"
                                 placeholder="Select model"
                                 options={custom_menu?.map(({ title }) => ({ label: title as string, value: title as string })) || []}
                                 onSelect={(model) => setSelectedMenuItem(model)}
