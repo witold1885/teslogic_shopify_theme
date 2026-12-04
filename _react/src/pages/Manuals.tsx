@@ -55,7 +55,7 @@ const Manuals: FC = () => {
                                     {content.links.map(({ text, href }, index) => (
                                         <a href={href} className="manuals__content-links-item" key={`link-${index}`}>
                                             <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
-                                            <div className="manuals__content-links-item-text">{text}</div>			
+                                            <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
                                         </a>
                                     ))}
                                 </div>

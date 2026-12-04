@@ -75,6 +75,8 @@ body {
 
             &-item {
                 @extend %flex-start-center, %gap-12;
+                color: unset;
+                text-decoration: none;
 
                 &-icon {
                     @include block(36px, 48px);
