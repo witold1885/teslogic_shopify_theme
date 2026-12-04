@@ -1,11 +1,14 @@
-import { useMemo, type FC } from 'react'
+import { useState, type FC, type ReactNode } from 'react'
 import '../assets/styles/manuals.scss'
 import { mountForShopify } from './mount'
+import { useAppSelector } from '../redux/hooks'
+import { fetchContent } from '../redux/selectors/content'
+import type { MenuItem } from '../types/shopify'
 
 const Manuals: FC = () => {
-    // console.log(window.location.pathname)
-    // const slug = useMemo(() => window.location.pathname.split('/').pop(), [window.location.pathname])
-    // console.log({ slug })
+    const { custom_menu } = useAppSelector(fetchContent)
+
+    const [selectedMenuItem, setSelectedMenuItem] = useState<ReactNode | null>((custom_menu?.[0] as MenuItem)?.title || null)
 
     return (
         <div className="manuals" id="manuals">
@@ -13,7 +16,17 @@ const Manuals: FC = () => {
             <div className="manuals__body">
                 <div className="manuals__menu">
                     <div className="manuals__menu-title">Select Manuals</div>
-                    <div className="manuals__menu-list"></div>
+                    <div className="manuals__menu-list">
+                        {custom_menu?.map(({ title }, index) => (
+                            <div
+                                key={index}
+                                className={`manuals__menu-item ${selectedMenuItem === title ? 'active' : ''}`}
+                                onClick={() => setSelectedMenuItem(title)}
+                            >
+                                {title}
+                            </div>
+                        ))}
+                    </div>
                 </div>
                 <div className="manuals__content">
                     <div className="manuals__content-title"></div>
