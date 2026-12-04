@@ -39,7 +39,7 @@ body {
     }
 
     &__body {
-        @extend %flex-between-start, %gap-48, %mob\:flex-column, %mob\:gap-36;
+        @extend %flex-start, %gap-48, %mob\:flex-column, %mob\:gap-36;
     }
 
     &__menu, &__content {
