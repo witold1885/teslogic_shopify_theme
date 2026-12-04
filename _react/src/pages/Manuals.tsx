@@ -73,29 +73,8 @@ const Manuals: FC = () => {
                     </div>
                     <div className="manuals__download">
                         <div className="manuals__download-title">Select Manuals</div>
-                        {/* <div className="manuals__download-select">
-                            <div className="manuals__download-select-dropdown-select manuals__download-selected">
-                                <span className="manuals__download-select-value">Select model</span>
-                                <Icon className="manuals__download-select-arrow" svg={chevronIcon(theme)} />
-                            </div>
-                            <div className="manuals__download-select-dropdown">
-                                <div className="manuals__download-select-dropdown-select">
-                                    <span className="manuals__download-select-value">Select model</span>
-                                    <Icon className="manuals__download-select-arrow" svg={chevronIcon(theme)} />
-                                </div>
-                                {custom_menu?.map(({ title }, index) => (
-                                    <div
-                                        key={`dropdown-item-${index}`}
-                                        className="manuals__download-select-dropdown-item"
-                                        onClick={() => setSelectedMenuItem(title)}
-                                    >
-                                        {title}
-                                        {selectedMenuItem === title && <Icon svg={selectedIcon} />}
-                                    </div>
-                                ))}
-                            </div>
-                        </div> */}
                         <Dropdown
+                            theme={theme}
                             placeholder="Select model"
                             options={custom_menu?.map(({ title }) => ({ label: title as string, value: title as string })) || []}
                             onSelect={(model) => setSelectedMenuItem(model)}

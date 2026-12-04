@@ -95,90 +95,90 @@ body {
             }
         }
 
-        &-select {
-            @extend %mob\:w-full, %mob\:flex-start-center, %mob\:relative;
+        // &-select {
+        //     @extend %mob\:w-full, %mob\:flex-start-center, %mob\:relative;
 
-            @include mobile() {
-                @include res-mobile(height, 56px);
-                @include res-mobile(padding, 0, 20px);
-                @include res-mobile(border-radius, 8px);
-                background: #F6F6F6;
+        //     @include mobile() {
+        //         @include res-mobile(height, 56px);
+        //         @include res-mobile(padding, 0, 20px);
+        //         @include res-mobile(border-radius, 8px);
+        //         background: #F6F6F6;
 
-                .dark & {
-                    background: #262626;
-                }
-            }
+        //         .dark & {
+        //             background: #262626;
+        //         }
+        //     }
 
-            &-dropdown {
-                @extend %mob\:w-full, %mob\:flex-column, %mob\:gap-20, %mob\:absolute;
+        //     &-dropdown {
+        //         @extend %mob\:w-full, %mob\:flex-column, %mob\:gap-20, %mob\:absolute;
 
-                @include mobile() {
-                    @include res-mobile(padding, 20px);
-                    @include res-mobile(border-radius, 8px);
-                    z-index: 2;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    background: #F4F6FA;
-                    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+        //         @include mobile() {
+        //             @include res-mobile(padding, 20px);
+        //             @include res-mobile(border-radius, 8px);
+        //             z-index: 2;
+        //             top: 0;
+        //             left: 0;
+        //             right: 0;
+        //             background: #F4F6FA;
+        //             box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
 
-                    .dark & {
-                        background: #262626;
-		                box-shadow: 0 64px 64px 0 rgba(0, 0, 0, 0.04);
-                    }
-                }
+        //             .dark & {
+        //                 background: #262626;
+		//                 box-shadow: 0 64px 64px 0 rgba(0, 0, 0, 0.04);
+        //             }
+        //         }
 
-                &-select {
-                    @extend %mob\:w-full, %mob\:flex-between-center, %mob\:cursor-pointer;
-                }
+        //         &-select {
+        //             @extend %mob\:w-full, %mob\:flex-between-center, %mob\:cursor-pointer;
+        //         }
 
-                &-item {
-                    @extend %mob\:flex-between-center, %mob\:font-manrope, %mob\:cursor-pointer;
+        //         &-item {
+        //             @extend %mob\:flex-between-center, %mob\:font-manrope, %mob\:cursor-pointer;
 
-                    @include mobile() {
-                        @include text-mobile(16px, 20px);
-                        color: #0F0F0F;
+        //             @include mobile() {
+        //                 @include text-mobile(16px, 20px);
+        //                 color: #0F0F0F;
 
-                        &.active {
-                            color: #000;
-                        }
+        //                 &.active {
+        //                     color: #000;
+        //                 }
 
-                        .dark & {
-                            color: #888;
+        //                 .dark & {
+        //                     color: #888;
 
-                            &.active {
-                                color: #FFF;
-                            }
-                        }
+        //                     &.active {
+        //                         color: #FFF;
+        //                     }
+        //                 }
 
-                        & img {
-                            @include square-mobile(24px);
-                        }
-                    }
-                }
-            }
+        //                 & img {
+        //                     @include square-mobile(24px);
+        //                 }
+        //             }
+        //         }
+        //     }
 
-            &-value {
-                @extend %mob\:font-manrope;
+        //     &-value {
+        //         @extend %mob\:font-manrope;
 
-                @include mobile() {
-                    @include res-mobile(margin-right, 20px);
-                    @include text-mobile(16px, 20px);
-                    color: #9FA1A8;
+        //         @include mobile() {
+        //             @include res-mobile(margin-right, 20px);
+        //             @include text-mobile(16px, 20px);
+        //             color: #9FA1A8;
 
-                    .dark & {
-                        color: #FFF;
-                    }
-                }
-            }
+        //             .dark & {
+        //                 color: #FFF;
+        //             }
+        //         }
+        //     }
 
-            &-arrow {
+        //     &-arrow {
 
-                @include mobile() {
-                    @include block-mobile(12px, 20px);
-                }
-            }
-        }
+        //         @include mobile() {
+        //             @include block-mobile(12px, 20px);
+        //         }
+        //     }
+        // }
     }
 
     &__content {
