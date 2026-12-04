@@ -24,6 +24,7 @@
   {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
   const manuals = {{ manuals }}
   const slug = {{ page.handle }}
+  console.log({ slug, manuals: manuals[slug] })
   window.ShopifyReactData = {
     publicPath: "{{ 'react-marker.txt' | asset_url | split: 'react-marker.txt' | first | append: '?v=' | append: cache_buster }}",
     content: {
