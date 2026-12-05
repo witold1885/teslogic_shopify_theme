@@ -32,7 +32,7 @@
       main_menu: {{ main_menu }},
       footer_menu: [],
       custom_title: faq[slug]?.title || null,
-      custom_data: { theme, sections: faq[slug]?.sections || [] }
+      custom_data: { theme, sections: faq[slug]?.sections || [], items: faq[slug]?.items || [] }
     },
     cart: {{ cart }}
   }
