@@ -39,9 +39,17 @@
         }]
     },
     "pro-faq": {
-        "title": "Powermate – <br>Boost & Performance FAQ"
+        "title": "Powermate – <br>Boost & Performance FAQ",
+        {%- capture items -%}
+            {% render 'articles-json', blog: 'powermate-boost-performance-faq' %}
+        {%- endcapture -%}
+        "items": {{ items }}
     },
     "screenmate-faq": {
-        "title": "Screenmate ONE FAQ"
+        "title": "Screenmate ONE FAQ",
+        {%- capture items -%}
+            {% render 'articles-json', blog: 'screenmate-one-faq' %}
+        {%- endcapture -%}
+        "items": {{ items }}
     }
 }
