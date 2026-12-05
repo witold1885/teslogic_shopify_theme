@@ -16,6 +16,10 @@
   {% render 'cart-json' %}
 {%- endcapture -%}
 
+{%- capture faq -%}
+  {% render 'faq-json' %}
+{%- endcapture -%}
+
 <script>
   {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
   const faq = {{ faq }}
