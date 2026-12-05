@@ -65,5 +65,28 @@ body {
             @extend %flex-column, %gap-32;
             @include res-desktop(padding, 24px, 32px, 32px);
         }
+
+        &-question {
+            @extend %flex-column, %gap-8;
+
+            & > div {
+                @extend %flex-start, %gap-8, %font-manrope-18;
+            }
+
+            &-badge {
+                @extend %font-500;
+                @include res-desktop(width, 18px);
+                color: #1657FC;
+            }
+
+            &-text {
+                @extend %font-700;
+            }
+
+            &-answer {
+                @extend %font-500;
+                color: #4C4C4C;
+            }
+        }
     }
 }
