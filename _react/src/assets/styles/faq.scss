@@ -33,4 +33,37 @@ body {
     &__chapters {
         @extend %w-full, %flex-column, %gap-24;
     }
+
+    &__chapter {
+        @extend %w-full, %flex-column, %overflow-hidden;
+        @include res-desktop(border-radius, 24px);
+        border: 4px solid #F6F6F6;
+        
+        &-top {
+            @extend %flex-between-center, %cursor-pointer;
+            @include res-desktop(padding, 32px);
+            background: #F6F6F6;
+        }
+        
+        &-title {
+            @extend %flex-start-center, %gap-12;
+
+            &-text {
+                @extend %font-manrope-24, %font-500;
+            }
+        }
+
+        &-title-sign, &-chevron {
+            @include square-desktop(32px);
+        }
+
+        &-chevron-reverted {
+            transform: rotate(180deg);
+        }
+
+        &-questions {
+            @extend %flex-column, %gap-32;
+            @include res-desktop(padding, 24px, 32px, 32px);
+        }
+    }
 }
