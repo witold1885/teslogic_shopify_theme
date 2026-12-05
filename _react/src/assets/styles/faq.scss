@@ -17,51 +17,80 @@ body {
     background-color: #FFF;
     color: #000;
 
+    @include mobile() {
+        @include res-mobile(padding, 116px, 0, 180px);
+    }
+
     .dark & {
         background-color: #101010;
         color: #FFF;
     }
 
     &__wrap {
-        @extend %flex-column-start-center, %gap-40;
+        @extend %flex-column-start-center, %gap-40, %mob\:gap-24;
         @include res-desktop(width, 856px);
         margin: 0 auto;
+
+        @include mobile() {
+            @include res-mobile(width, 350px);
+        }
     }
 
     &__title {
         @extend %w-full, %font-manrope-52, %font-500, %text-left;
+
+        @include mobile() {
+            @include text-mobile(32px, 40px);
+        }
     }
 
     &__chapters {
-        @extend %w-full, %flex-column, %gap-24;
+        @extend %w-full, %flex-column, %gap-24, %mob\:gap-16;
     }
 
     &__chapter {
         @extend %w-full, %flex-column, %overflow-hidden;
         @include res-desktop(border-radius, 24px);
         border: 4px solid #F6F6F6;
+
+        @include mobile() {
+            @include res-mobile(border-radius, 12px);
+        }
         
         &-top {
             @extend %flex-between-center, %cursor-pointer;
             @include res-desktop(padding, 32px);
             background: #F6F6F6;
 
+            @include mobile() {
+                @include res-mobile(padding, 20px);
+            }
+
             .opened & {
                 @include res-desktop(border-bottom-left-radius, 24px);
 	            @include res-desktop(border-bottom-right-radius, 24px);
+
+                @include mobile() {
+                    @include res-mobile(border-bottom-left-radius, 12px);
+                    @include res-mobile(border-bottom-right-radius, 12px);
+                }
             }
         }
         
         &-title {
-            @extend %flex-start-center, %gap-12;
+            @extend %flex-start-center, %gap-12, %mob\:gap-8;
 
             &-text {
-                @extend %font-manrope-24, %font-500;
+                @extend %font-manrope-24, %mob\:font-manrope-18, %font-500;
             }
         }
 
         &-title-sign, &-chevron {
             @include square-desktop(32px);
+
+            @include mobile() {
+                @include square-mobile(24px);
+            }
         }
 
         &-chevron.reverted {
@@ -69,21 +98,33 @@ body {
         }
 
         &-questions {
-            @extend %flex-column, %gap-32;
+            @extend %flex-column, %gap-32, %mob\:gap-24;
             @include res-desktop(padding, 24px, 32px, 32px);
+
+            @include mobile() {
+                @include res-mobile(padding, 24px, 24px, 32px);
+            }
         }
 
         &-question {
-            @extend %flex-column, %gap-8;
+            @extend %flex-column, %gap-8, %mob\:gap-6;
 
             & > div {
                 @extend %flex-start, %gap-8, %font-manrope-18;
+
+                @include mobile() {
+                    @include text-mobile(16px, 20px);
+                }
             }
 
             &-badge {
                 @extend %font-500;
                 @include res-desktop(width, 18px);
                 color: #1657FC;
+
+                @include mobile() {
+                    @include res-mobile(width, 16px);
+                }
             }
 
             &-text {
@@ -100,6 +141,13 @@ body {
 
                 .dark & {
                     color: #888;
+                }
+
+                @include mobile() {
+
+                    & br {
+                        display: none;
+                    }
                 }
             }
         }
