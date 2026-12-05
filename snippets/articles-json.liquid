@@ -1,0 +1,16 @@
+{% assign articles = blogs[blog].articles | sort: "title" %}
+
+[
+    {% for article in articles %}
+        {% assign title_array = article.title | split: " " %}
+        {% assign number = title_array.first %}
+        {% assign title = article.title | replace: number, "" | strip %}
+        {
+            "title": {{ title | json }},
+            {% if imageSize %}
+                "image": {{ article.image | img_url: imageSize | json }},
+            {% endif %}
+            "content": {{ article.content | json }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+    {% endfor %}
+]
