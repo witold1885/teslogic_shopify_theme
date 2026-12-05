@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "faq_react": {
+      "type": "faq_react",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "faq_react"
+  ]
+}
