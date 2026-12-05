@@ -14,6 +14,7 @@ body {
 
 .faq {
     @include res-desktop(padding, 196px, 0, 180px);
+    background-color: #FFF;
     color: #000;
 
     .dark & {
@@ -24,6 +25,7 @@ body {
     &__wrap {
         @extend %flex-column-start-center, %gap-40;
         @include res-desktop(width, 856px);
+        margin: 0 auto;
     }
 
     &__title {
