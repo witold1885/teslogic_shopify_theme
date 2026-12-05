@@ -3,13 +3,19 @@ import '../assets/styles/faq.scss'
 import { mountForShopify } from './mount'
 import { useAppSelector } from '../redux/hooks'
 import { fetchContent } from '../redux/selectors/content'
+import { useInlineStyles } from '../hooks/inline-styles'
 import InfoLayout from '../layouts/InfoLayout'
 import Icon from '../components/Common/Icon'
+
+interface FaqItem {
+    title: string
+    content: string
+}
 
 interface FaqSection {
     title: string
     icon: string
-    items?: { title: string; content: string }[]
+    items?: FaqItem[]
 }
 
 const chevron = (
@@ -18,7 +24,22 @@ const chevron = (
     </svg>
 )
 
+const FaqQuestion: FC<FaqItem> = ({ title: question, content: answer }) => (
+    <div className="faq__chapter-question">
+        <div className="faq__chapter-question-text">
+            <span className="faq__chapter-question-badge">Q:</span>
+            <span>{question}</span>
+        </div>
+        <div className="faq__chapter-question-answer">
+            <span className="faq__chapter-question-badge">A:</span>
+            <span dangerouslySetInnerHTML={{ __html: answer }} />
+        </div>
+    </div>
+)
+
 const Faq: FC = () => {
+    const { isMobile } = useInlineStyles()
+
     const { custom_title, custom_data } = useAppSelector(fetchContent)
 
     const theme = useMemo(() => custom_data?.theme || 'light', [custom_data])
@@ -34,14 +55,14 @@ const Faq: FC = () => {
     return (
         <InfoLayout className={`faq ${theme}`} theme={theme}>
             <div className="faq__wrap">
-                <div className="faq__title">{custom_title}</div>
+                <div className={`faq__title ${!isMobile ? 'animate animate-big' : ''}`}>{custom_title}</div>
                 {custom_data?.sections?.length !== 0 && (
                     <div className="faq__chapters">
                         {(custom_data?.sections as FaqSection[])?.map(({ title, icon, items }, index) => {
                             const opened: boolean = openedChapterIndices.includes(index)
                             return (
                                 <div
-                                    className={`faq__chapter ${opened ? 'opened' : ''}`}
+                                    className={`faq__chapter ${opened ? 'opened' : ''} animate animate-small`}
                                     key={`section-${index}`}
                                     onClick={() => toggleChapter(index)}
                                 >
@@ -54,23 +75,17 @@ const Faq: FC = () => {
                                     </div>
                                     {opened && (
                                         <div className="faq__chapter-questions">
-                                            {items?.map(({ title: question, content: answer }, i) => (
-                                                <div className="faq__chapter-question" key={`question-${index}-${i}`}>
-                                                    <div className="faq__chapter-question-text">
-                                                        <span className="faq__chapter-question-badge">Q:</span>
-                                                        <span>{question}</span>
-                                                    </div>
-                                                    <div className="faq__chapter-question-answer">
-                                                        <span className="faq__chapter-question-badge">A:</span>
-                                                        <span dangerouslySetInnerHTML={{ __html: answer }} />
-                                                    </div>
-                                                </div>
-                                            ))}
+                                            {items?.map((item, i) => <FaqQuestion {...item} key={`question-${index}-${i}`} />)}
                                         </div>
                                     )}
                                 </div>
                             )
                         })}
+                    </div>
+                )}
+                {custom_data?.items?.length !== 0 && (
+                    <div className="faq__list-questions">
+                        {(custom_data?.items as FaqItem[])?.map((item, i) => <FaqQuestion {...item} key={`question-${i}`} />)}
                     </div>
                 )}
             </div>

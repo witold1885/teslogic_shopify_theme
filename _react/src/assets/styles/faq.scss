@@ -156,4 +156,58 @@ body {
             }
         }
     }
+
+    &__list-questions {
+        @extend %w-full, %flex-column, %gap-32, %mob\:gap-24;
+        @include res-desktop(padding, 32px);
+        @include res-desktop(border-radius, 24px);
+        background-color: #F6F6F6;
+
+        @include mobile() {
+            @include res-mobile(padding, 24px, 24px, 32px);
+            @include res-mobile(border-radius, 12px);
+        }
+
+        .dark & {
+            background-color: #171717;
+        }
+
+        & p, & ul {
+            margin: 0;
+	        padding: 0;
+        }
+
+        & p:empty {
+            @extend %hidden;
+        }
+
+        & ul {
+            padding-left: 0;
+            list-style: none;
+
+            & li {
+                @extend %relative;
+                @include responsive(padding-left, 20px);
+
+                &::before {
+                    @extend %absolute;
+                    top: 50%;
+                    @include responsive(left, 5px);
+                    transform: translateY(-50%);
+                    @include responsive(padding-right, 10px);
+                    @include responsive(font-size, 12px);
+                    content: "•";
+                }
+            }
+        }
+
+        & a {
+            color: #1657FC;
+            text-decoration: none;
+
+            &:hover {
+                color: #0345ED;
+            }
+        }
+    }
 }
