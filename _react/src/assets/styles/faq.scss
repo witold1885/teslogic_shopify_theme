@@ -82,6 +82,10 @@ body {
 
             &-text {
                 @extend %font-manrope-24, %mob\:font-manrope-18, %font-500;
+
+                @include mobile() {
+                    @include res-mobile(max-width, 220px);
+                }
             }
         }
 

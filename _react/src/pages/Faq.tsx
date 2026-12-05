@@ -25,7 +25,11 @@ const Faq: FC = () => {
 
     console.log({ custom_title, custom_data })
 
-    const [openedChapterIndex, setOpenedChapterIndex] = useState<number | null>(null)
+    const [openedChapterIndices, setOpenedChapterIndices] = useState<number[]>([])
+
+    const toggleChapter = (index: number) => {
+        setOpenedChapterIndices(prev => !prev.includes(index) ? [ ...prev, index ] : prev.filter(i => i !== index))
+    }
 
     return (
         <InfoLayout className={`faq ${theme}`} theme={theme}>
@@ -34,27 +38,16 @@ const Faq: FC = () => {
                 {custom_data?.sections?.length !== 0 && (
                     <div className="faq__chapters">
                         {(custom_data?.sections as FaqSection[])?.map(({ title, icon, items }, index) => {
-                            const opened: boolean = openedChapterIndex === index
+                            const opened: boolean = openedChapterIndices.includes(index)
                             return (
                                 <div
                                     className={`faq__chapter ${opened ? 'opened' : ''}`}
                                     key={`section-${index}`}
-                                    onClick={() => setOpenedChapterIndex(prev => prev !== index ? index : null)}
+                                    onClick={() => toggleChapter(index)}
                                 >
                                     <div className="faq__chapter-top">
                                         <div className="faq__chapter-title">
                                             <Icon className="faq__chapter-title-sign" icon={icon} />
-                                            {/* <div class="faq__chapter-title-text faq__chapter-title-text-desktop">
-                                                {{ block.settings.chapter }}
-                                            </div>
-                                            <div class="faq__chapter-title-text faq__chapter-title-text-mobile">
-                                                {% if word_count > 2 %}
-                                                    {{ title_array | slice: 0, 2 | join: ' ' }}<br>
-                                                    {{ title_array | slice: 2, word_count | join: ' ' }}
-                                                {% else %}
-                                                    {{ block.settings.chapter }}
-                                                {% endif %}
-                                            </div> */}
                                             <div className="faq__chapter-title-text">{title}</div>
                                         </div>
                                         <Icon className={`faq__chapter-chevron ${opened ? 'reverted' : ''}`} svg={chevron} />
