@@ -25,7 +25,7 @@ const chevron = (
 )
 
 const FaqQuestion: FC<FaqItem> = ({ title: question, content: answer }) => (
-    <div className="faq__chapter-question">
+    <div className="faq__chapter-question animate animate-small">
         <div className="faq__chapter-question-text">
             <span className="faq__chapter-question-badge">Q:</span>
             <span>{question}</span>
@@ -43,8 +43,6 @@ const Faq: FC = () => {
     const { custom_title, custom_data } = useAppSelector(fetchContent)
 
     const theme = useMemo(() => custom_data?.theme || 'light', [custom_data])
-
-    console.log({ custom_title, custom_data })
 
     const [openedChapterIndices, setOpenedChapterIndices] = useState<number[]>([])
 
