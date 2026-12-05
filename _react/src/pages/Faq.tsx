@@ -53,7 +53,10 @@ const Faq: FC = () => {
     return (
         <InfoLayout className={`faq ${theme}`} theme={theme}>
             <div className="faq__wrap">
-                <div className={`faq__title ${!isMobile ? 'animate animate-big' : ''}`}>{custom_title}</div>
+                <div
+                    className={`faq__title ${!isMobile ? 'animate animate-big' : ''}`}
+                    dangerouslySetInnerHTML={{ __html: custom_title as TrustedHTML }}
+                />
                 {custom_data?.sections?.length !== 0 && (
                     <div className="faq__chapters">
                         {(custom_data?.sections as FaqSection[])?.map(({ title, icon, items }, index) => {

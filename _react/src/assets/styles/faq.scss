@@ -21,7 +21,7 @@ body {
         @include res-mobile(padding, 116px, 0, 180px);
     }
 
-    .dark & {
+    &.dark {
         background-color: #101010;
         color: #FFF;
     }
