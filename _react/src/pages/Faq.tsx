@@ -25,7 +25,7 @@ const Faq: FC = () => {
 
     console.log({ custom_title, custom_data })
 
-    const [openedChapter, setOpenedChapter] = useState<number | null>(null)
+    const [openedChapterIndex, setOpenedChapterIndex] = useState<number | null>(null)
 
     return (
         <InfoLayout className={`faq ${theme}`} theme={theme}>
@@ -33,13 +33,14 @@ const Faq: FC = () => {
                 <div className="faq__title">{custom_title}</div>
                 {custom_data?.sections?.length !== 0 && (
                     <div className="faq__chapters">
-                        {(custom_data?.sections as FaqSection[])?.map(({ title, icon, items }, index) => (
-                            <div
-                                className={`faq__chapter ${openedChapter === index ? 'opened' : ''}`}
-                                key={`section-${index}`}
-                                onClick={() => setOpenedChapter(prev => prev !== index ? index : null)}
-                            >
-                                {openedChapter === index && (<>
+                        {(custom_data?.sections as FaqSection[])?.map(({ title, icon, items }, index) => {
+                            const opened: boolean = openedChapterIndex === index
+                            return (
+                                <div
+                                    className={`faq__chapter ${opened ? 'opened' : ''}`}
+                                    key={`section-${index}`}
+                                    onClick={() => setOpenedChapterIndex(prev => prev !== index ? index : null)}
+                                >
                                     <div className="faq__chapter-top">
                                         <div className="faq__chapter-title">
                                             <Icon className="faq__chapter-title-sign" icon={icon} />
@@ -56,25 +57,27 @@ const Faq: FC = () => {
                                             </div> */}
                                             <div className="faq__chapter-title-text">{title}</div>
                                         </div>
-                                        <Icon className="faq__chapter-chevron" svg={chevron} />
+                                        <Icon className={`faq__chapter-chevron ${opened ? 'reverted' : ''}`} svg={chevron} />
                                     </div>
-                                    <div className="faq__chapter-questions">
-                                        {items?.map(({ title: question, content: answer }, i) => (
-                                            <div className="faq__chapter-question" key={`question-${index}-${i}`}>
-                                                <div className="faq__chapter-question-text">
-                                                    <span className="faq__chapter-question-badge">Q:</span>
-                                                    <span>{question}</span>
+                                    {opened && (
+                                        <div className="faq__chapter-questions">
+                                            {items?.map(({ title: question, content: answer }, i) => (
+                                                <div className="faq__chapter-question" key={`question-${index}-${i}`}>
+                                                    <div className="faq__chapter-question-text">
+                                                        <span className="faq__chapter-question-badge">Q:</span>
+                                                        <span>{question}</span>
+                                                    </div>
+                                                    <div className="faq__chapter-question-answer">
+                                                        <span className="faq__chapter-question-badge">A:</span>
+                                                        <span dangerouslySetInnerHTML={{ __html: answer }} />
+                                                    </div>
                                                 </div>
-                                                <div className="faq__chapter-question-answer">
-                                                    <span className="faq__chapter-question-badge">A:</span>
-                                                    <span dangerouslySetInnerHTML={{ __html: answer }} />
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </>)}
-                            </div>
-                        ))}
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        })}
                     </div>
                 )}
             </div>

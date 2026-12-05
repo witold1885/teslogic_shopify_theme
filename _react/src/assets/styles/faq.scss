@@ -64,7 +64,7 @@ body {
             @include square-desktop(32px);
         }
 
-        &-chevron-reverted {
+        &-chevron.reverted {
             transform: rotate(180deg);
         }
 
