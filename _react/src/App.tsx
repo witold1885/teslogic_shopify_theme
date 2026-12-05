@@ -6,6 +6,7 @@ import Installers from './pages/Installers'
 import Partners from './pages/Partners'
 import Contacts from './pages/Contacts'
 import Manuals from './pages/Manuals'
+import Faq from './pages/Faq'
 
 const routesMap: Record<string, FC> = {
   '/screenmate': ScreenmateOne,
@@ -16,9 +17,13 @@ const routesMap: Record<string, FC> = {
   '/partners': Partners,
   '/contacts': Contacts,
 
-  '/one-manuals': Manuals,
   '/manuals': Manuals,
   '/pro-manuals': Manuals,
+  '/one-manuals': Manuals,
+
+  '/faq': Faq,
+  '/pro-faq': Faq,
+  '/screenmate-faq': Faq,
 }
 
 function App() {

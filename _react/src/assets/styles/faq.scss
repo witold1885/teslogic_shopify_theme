@@ -1,0 +1,36 @@
+@use 'flexbox' as flexbox;
+@use 'fonts' as fonts;
+@use 'layout' as layout;
+@use 'text' as text;
+@use 'mixins' as *;
+
+body {
+    background-color: #FFF;
+
+    &:has(.dark) {
+        background-color: #000;
+    }
+}
+
+.faq {
+    @extend %w-full, %flex-column-start-center, %gap-40;
+    @include res-desktop(padding, 80px, 0, 180px);
+    color: #000;
+
+    .dark & {
+        background-color: #101010;
+        color: #FFF;
+    }
+
+    &__wrap {
+        @include res-desktop(width, 856px);
+    }
+
+    &__title {
+        @extend %w-full, %font-manrope-52, %font-500, %text-left;
+    }
+
+    &__chapters {
+        @extend %w-full, %flex-column, %gap-24;
+    }
+}

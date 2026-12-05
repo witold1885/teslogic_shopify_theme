@@ -9,7 +9,9 @@
             {% assign title = feature.title | replace: number, "" | strip %}
             {
                 "title": {{ title | json }},
-                "image": {{ feature.image | img_url: imageSize | json }},
+                {% if imageSize %}
+                    "image": {{ feature.image | img_url: imageSize | json }},
+                {% endif %}
                 "content": {{ feature.content | json }}
             }{%- unless forloop.last -%},{%- endunless -%}
         {% endfor %}

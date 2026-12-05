@@ -23,6 +23,7 @@ const pagesMap = {
     Partners: { slug: 'partners' },
     Contacts: { slug: 'contacts' },
     Manuals: { slug: 'manuals' },
+    Faq: { slug: 'faq' },
     Product: {
         slug: 'product',
         lcp: { image: "{{ product.featured_image | img_url: '1052x1052' }}" },

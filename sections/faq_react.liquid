@@ -1,0 +1,37 @@
+<div id="react-faq-root"></div>
+
+{% render 'seo-faq' %}
+
+{{ 'react-style-Faq-BGVNZxoa.css' | asset_url | stylesheet_tag }}
+
+{%- capture localization_country -%}
+  {% render 'country-json', country: localization.country %}
+{%- endcapture -%}
+
+{%- capture main_menu -%}
+  {% render 'menu-json', menu_handle: 'main-menu' %}
+{%- endcapture -%}
+
+{%- capture cart -%}
+  {% render 'cart-json' %}
+{%- endcapture -%}
+
+<script>
+  {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
+  const faq = {{ faq }}
+  const slug = '{{ page.handle }}'
+  const theme = slug === 'pro-faq' ? 'dark' : 'light'
+  window.ShopifyReactData = {
+    publicPath: "{{ 'react-marker.txt' | asset_url | split: 'react-marker.txt' | first | append: '?v=' | append: cache_buster }}",
+    content: {
+      country: {{ localization_country }},
+      main_menu: {{ main_menu }},
+      footer_menu: [],
+      custom_title: faq[slug]?.title || null,
+      custom_data: { theme, sections: faq[slug]?.sections || [] }
+    },
+    cart: {{ cart }}
+  }
+</script>
+
+<script src="{{ 'Faq.js' | asset_url }}" type="module" defer></script>

@@ -1,0 +1,47 @@
+{
+    "faq": {
+        "title": "Frequently Asked Questions",
+        "sections": [{
+            "title": "Installation, connection",
+            "icon": "https://cdn.shopify.com/s/files/1/0611/8041/2118/files/Frame_438_30e36d5c-347e-4165-9dd1-6003914d2b30.svg?v=1744360396",
+            {%- capture items -%}
+                {% render 'features-json', blog: 'faq-installation-connection' %}
+            {%- endcapture -%}
+            "items": {{ items }}
+        }, {
+            "title": "Warranty, Safety and Return Policy",
+            "icon": "https://cdn.shopify.com/s/files/1/0611/8041/2118/files/Warranty_1.svg?v=1696429384",
+            {%- capture items -%}
+                {% render 'features-json', blog: 'faq-warranty-safety-and-return-policy' %}
+            {%- endcapture -%}
+            "items": {{ items }}
+        }, {
+            "title": "Measurements and Indicators",
+            "icon": "https://cdn.shopify.com/s/files/1/0611/8041/2118/files/Frame_438-1.svg?v=1696429384",
+            {%- capture items -%}
+                {% render 'features-json', blog: 'faq-measurements-and-indicators' %}
+            {%- endcapture -%}
+            "items": {{ items }}
+        }, {
+            "title": "Usage",
+            "icon": "https://cdn.shopify.com/s/files/1/0611/8041/2118/files/Frame_437.svg?v=1696429384",
+            {%- capture items -%}
+                {% render 'features-json', blog: 'faq-usage' %}
+            {%- endcapture -%}
+            "items": {{ items }}
+        }, {
+            "title": "Compatibility",
+            "icon": "https://cdn.shopify.com/s/files/1/0611/8041/2118/files/Frame_438_1.svg?v=1744360396",
+            {%- capture items -%}
+                {% render 'features-json', blog: 'faq-compatibility' %}
+            {%- endcapture -%}
+            "items": {{ items }}
+        }]
+    },
+    "pro-faq": {
+        "title": "Powermate – <br>Boost & Performance FAQ"
+    },
+    "screenmate-faq": {
+        "title": "Screenmate ONE FAQ"
+    }
+}
