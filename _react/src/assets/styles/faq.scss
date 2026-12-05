@@ -45,6 +45,11 @@ body {
             @extend %flex-between-center, %cursor-pointer;
             @include res-desktop(padding, 32px);
             background: #F6F6F6;
+
+            .opened & {
+                @include res-desktop(border-bottom-left-radius, 24px);
+	            @include res-desktop(border-bottom-right-radius, 24px);
+            }
         }
         
         &-title {
