@@ -13,8 +13,7 @@ body {
 }
 
 .faq {
-    @extend %w-full, %flex-column-start-center, %gap-40;
-    @include res-desktop(padding, 80px, 0, 180px);
+    @include res-desktop(padding, 196px, 0, 180px);
     color: #000;
 
     .dark & {
@@ -23,6 +22,7 @@ body {
     }
 
     &__wrap {
+        @extend %flex-column-start-center, %gap-40;
         @include res-desktop(width, 856px);
     }
 
@@ -81,11 +81,19 @@ body {
 
             &-text {
                 @extend %font-700;
+
+                .dark & {
+                    @extend %font-600;
+                }
             }
 
             &-answer {
                 @extend %font-500;
                 color: #4C4C4C;
+
+                .dark & {
+                    color: #888;
+                }
             }
         }
     }

@@ -26,7 +26,7 @@ const Faq: FC = () => {
     console.log({ custom_title, custom_data })
 
     return (
-        <InfoLayout className="faq" theme={theme}>
+        <InfoLayout className={`faq ${theme}`} theme={theme}>
             <div className="faq__wrap">
                 <div className="faq__title">{custom_title}</div>
                 {custom_data?.sections?.length !== 0 && (
