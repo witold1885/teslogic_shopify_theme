@@ -6,7 +6,7 @@
       {% assign react = true %}
     {% endif %}
 
-    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
     <!-- Reddit Pixel -->
     <script>
     !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','t2_lup6ap2m', {"optOut":false,"useDecimalCurrencyValues":true,"aaid":"<AAID-HERE>","email":"<EMAIL-HERE>","externalId":"<EXTERNAL-ID-HERE>","idfa":"<IDFA-HERE>"});rdt('track', 'PageVisit');
@@ -54,7 +54,7 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
     {%- endif -%}
 
-    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -80,7 +80,7 @@
     {{ content_for_header }}
     {%- endunless -%}
 
-    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
 
     {%- liquid
       assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
@@ -304,7 +304,7 @@
 
   <body class="gradient">
     <div>
-      {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+      {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
         <link rel="stylesheet" type="text/css" href="{{ 'cookies-banner.css' | asset_url }}">
         <link rel="stylesheet" type="text/css" href="{{ 'cookies-banner-responsive.css' | asset_url }}">
       {% endunless %}
@@ -315,7 +315,7 @@
         {% section 'header_screenmate_subscription' %}
       {% elsif page.handle == 'app-redirect' %}
         <div></div>
-      {% elsif template != 'index' and request.page_type != 'product' and page.handle != 'screenmate-one-react' and page.handle != 'dash' and page.handle != 'screenmate-dash-react' and page.handle != 'pro' and page.handle != 'powermate-react' and page.handle != 'installers' and page.handle != 'partners' and page.handle != 'contacts' and page.handle != 'manuals' and page.handle != 'pro-manuals' and page.handle != 'one-manuals' and page.handle != 'faq' %}
+      {% elsif template != 'index' and request.page_type != 'product' and page.handle != 'screenmate-one-react' and page.handle != 'dash' and page.handle != 'screenmate-dash-react' and page.handle != 'pro' and page.handle != 'powermate-react' and page.handle != 'installers' and page.handle != 'partners' and page.handle != 'contacts' and page.handle != 'manuals' and page.handle != 'pro-manuals' and page.handle != 'one-manuals' and page.handle != 'faq' and page.handle != 'pro-faq' and page.handle != 'screenmate-faq' %}
         {% section 'header_custom' %}
       {% endif %}
 
@@ -331,12 +331,12 @@
       </main>
 
     <!-- </div> -->
-    {% if template != 'index' and request.page_type != 'product' and page.handle != 'screenmate' and page.handle != 'screenmate-subscription' and page.handle != 'screenmate-done' and page.handle != 'screenmate-one-react' and page.handle != 'dash' and page.handle != 'screenmate-dash-react' and page.handle != 'pro' and page.handle != 'powermate-react' and page.handle != 'installers' and page.handle != 'partners' and page.handle != 'contacts' and page.handle != 'manuals' and page.handle != 'pro-manuals' and page.handle != 'one-manuals' and page.handle != 'faq' %}
+    {% if template != 'index' and request.page_type != 'product' and page.handle != 'screenmate' and page.handle != 'screenmate-subscription' and page.handle != 'screenmate-done' and page.handle != 'screenmate-one-react' and page.handle != 'dash' and page.handle != 'screenmate-dash-react' and page.handle != 'pro' and page.handle != 'powermate-react' and page.handle != 'installers' and page.handle != 'partners' and page.handle != 'contacts' and page.handle != 'manuals' and page.handle != 'pro-manuals' and page.handle != 'one-manuals' and page.handle != 'faq' and page.handle != 'pro-faq' and page.handle != 'screenmate-faq' %}
       {% section 'footer' %}
     {% endif %}
     </div>
 
-    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
     <script>
       if ('paintWorklet' in CSS) {
         CSS.paintWorklet.add('{{ "smooth-corners.js" | asset_url }}')
@@ -376,7 +376,7 @@
       }
     </script>
 
-    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' %}
+    {% unless template == 'index' or request.page_type == 'product' or page.handle == 'screenmate-one-react' or page.handle == 'dash' or page.handle == 'screenmate-dash-react' or page.handle == 'pro' or page.handle == 'powermate-react' or page.handle == 'installers' or page.handle == 'partners' or page.handle == 'contacts' or page.handle == 'manuals' or page.handle == 'pro-manuals' or page.handle == 'one-manuals' or page.handle == 'faq' or page.handle == 'pro-faq' or page.handle == 'screenmate-faq' %}
     <script type="text/javascript" src="https://static.leaddyno.com/js"></script>
     <script>
       // If you use multiple sub-domains, set the root domain here
