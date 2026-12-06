@@ -1,0 +1,25 @@
+@use 'flexbox' as flexbox;
+@use 'fonts' as fonts;
+@use 'layout' as layout;
+@use 'text' as text;
+@use 'mixins' as *;
+
+body {
+    background-color: #FFF;
+}
+
+.static {
+    @include res-desktop(padding, 232px, 0, 150px);
+    background-color: #FFF;
+    color: #000;
+
+    &-content {
+        @include res-desktop(width, 856px);
+        margin: 0 auto;
+
+        & * {
+            margin: 0;
+            padding: 0;
+        }
+    }
+}

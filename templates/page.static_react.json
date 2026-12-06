@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "static_react": {
+      "type": "static_react",
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "static_react"
+  ]
+}

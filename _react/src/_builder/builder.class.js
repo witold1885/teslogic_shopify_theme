@@ -19,16 +19,17 @@ const pagesMap = {
         lcp: { desktop: 'powermate_banner_desktop', mobile: 'powermate_banner_mobile' },
         lcpType: 'banner'
     },
-    Installers: { slug: 'installers', lcp: { desktop: 'installers_sketch' } },
-    Partners: { slug: 'partners' },
-    Contacts: { slug: 'contacts' },
-    Manuals: { slug: 'manuals' },
-    Faq: { slug: 'faq' },
     Product: {
         slug: 'product',
         lcp: { image: "{{ product.featured_image | img_url: '1052x1052' }}" },
         lcpType: 'product'
     },
+    Installers: { slug: 'installers', lcp: { desktop: 'installers_sketch' } },
+    Partners: { slug: 'partners' },
+    Contacts: { slug: 'contacts' },
+    Manuals: { slug: 'manuals' },
+    Faq: { slug: 'faq' },
+    Static: { slug: 'static' }
 }
 
 class Builder
