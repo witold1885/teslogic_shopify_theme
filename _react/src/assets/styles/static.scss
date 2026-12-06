@@ -21,5 +21,148 @@ body {
             margin: 0;
             padding: 0;
         }
+
+        & strong {
+            @extend %font-500;
+        }
+
+        & h2 {
+            @extend %font-manrope-52, %font-500;
+            text-transform: capitalize;
+            @include res-desktop(margin-bottom, 12px);
+
+            &:not(:first-of-type) {
+                @include res-desktop(margin-top, 80px);
+            }
+        }
+
+        & > p,
+        & > ol,
+        & > ul {
+            background: #F6F6F6;
+            @include res-desktop(padding, 0, 32px);
+        }
+
+        & h2 + p {
+            @extend %font-manrope-24, %font-500;
+            opacity: 0.6;
+            @include res-desktop(margin-bottom, 40px);
+            padding: 0;
+            background: transparent;
+
+            & em {
+                font-style: normal;
+            }
+        }
+
+        & > ol {
+            @include res-desktop(padding-top, 32px);
+            @include res-desktop(border-top-left-radius, 24px);
+            @include res-desktop(border-top-right-radius, 24px);
+            list-style-position: inside;
+
+            &[start] {
+                @include res-desktop(padding-top, 80px);
+                border-top-left-radius: unset;
+                border-top-right-radius: unset;
+            }
+        }
+
+        & > ol h3, & > ul p {
+            display: inline;
+        }
+
+        & > p, & > ul {
+            @include res-desktop(padding-top, 16px);
+        }
+
+        & > p:has(+ ol:not([start])), & > ul + p:has(+ ul) {
+            display: none;
+        }
+
+        & > ul:has(+ ol[start]), & > p:has(+ ol[start]) {
+            @extend %absolute;
+            height: 0;
+            @include res-desktop(left, 32px);
+            @include res-desktop(right, 32px);
+            @include res-desktop(padding-top, 40px);
+            border-bottom: 2px solid #D9D9D9;
+        }
+
+        & > ol + p, & > ol + ul {
+            @include res-desktop(padding-top, 20px);
+        }
+
+        & > p:has(+ h2), & > *:last-child {
+            height: 0;
+            padding-top: 0;
+            @include res-desktop(padding-bottom, 32px);
+            @include res-desktop(border-bottom-left-radius, 24px);
+            @include res-desktop(border-bottom-right-radius, 24px);
+        }
+
+        & ol li {
+            @extend %font-manrope, %font-500;
+            @include text-desktop(32px, 40px);
+            text-transform: capitalize;
+
+            & h3 {
+                font-size: inherit !important;
+            }
+        }
+        
+        & p, & ul li {
+            @extend %font-manrope-16;
+            color: #404040;
+        }
+
+
+        & p strong {
+            color: #111;
+        }
+
+        & p.subchapter strong {
+            @extend %font-manrope-24, %font-500, %text-black;
+            text-transform: capitalize;
+        }
+
+        & > ul {
+            list-style: none;
+
+            & li {
+                @extend %relative;
+                @include res-desktop(padding-left, 20px);
+            }
+        }
+        
+        & > p.list_item {
+            @extend %relative;
+            @include res-desktop(padding-left, 52px);
+            display: list-item;
+            list-style: none;
+        }
+
+        & > ul li::before, & > p.list_item::before {
+            @extend %absolute, %font-manrope;
+            @include res-desktop(font-size, 12px);
+            content: "•";
+        }
+
+        & > ul li::before {
+            @include res-desktop(left, 5px);
+        }
+
+        & > p.list_item::before {
+            @include res-desktop(left, 37px);
+        }
+
+        & a {
+            color: #1657FC;
+            text-decoration: none;
+        }
+
+        & > br {
+            @extend %hidden;
+        }
     }
 }
