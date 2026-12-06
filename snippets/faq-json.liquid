@@ -51,5 +51,19 @@
             {% render 'articles-json', blog: 'screenmate-one-faq' %}
         {%- endcapture -%}
         "items": {{ items }}
+    },
+    "shipping-delivery": {
+        "title": "Shipping & Delivery",
+        {%- capture items -%}
+            {% render 'articles-json', blog: 'shipping-delivery' %}
+        {%- endcapture -%}
+        "items": {{ items }}
+    },
+    "returns-refunds-warranty": {
+        "title": "Returns, Refunds & Warranty",
+        {%- capture items -%}
+            {% render 'articles-json', blog: 'returns-refunds-warranty' %}
+        {%- endcapture -%}
+        "items": {{ items }}
     }
 }
