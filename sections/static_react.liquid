@@ -18,13 +18,14 @@
 
 <script>
   {%- assign cache_buster = theme.id | append: '-' | append: 'now' | date: '%s' -%}
+  const content = '{{ page.content }}'
   window.ShopifyReactData = {
     publicPath: "{{ 'react-marker.txt' | asset_url | split: 'react-marker.txt' | first | append: '?v=' | append: cache_buster }}",
     content: {
       country: {{ localization_country }},
       main_menu: {{ main_menu }},
       footer_menu: [],
-      custom_data: { content: {{ page.content }} }
+      custom_data: { content }
     },
     cart: {{ cart }}
   }
