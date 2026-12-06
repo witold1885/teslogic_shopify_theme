@@ -90,7 +90,7 @@ body {
                 @include res-mobile(border-top-right-radius, 16px);
 
                 &[start] {
-                    @include res-desktop(padding-top, 48px);
+                    @include res-mobile(padding-top, 48px);
                 }
             }
         }
