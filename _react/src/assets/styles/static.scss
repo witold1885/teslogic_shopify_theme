@@ -212,6 +212,11 @@ body {
         }
 
         & a {
+            display: inline-block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 90%;
+            vertical-align: bottom;
             color: #1657FC;
             text-decoration: none;
         }
