@@ -153,6 +153,10 @@ body {
                         display: none;
                     }
                 }
+
+                & span:last-child {
+                    @extend %flex-column, %gap-16;
+                }
             }
         }
     }
