@@ -13,9 +13,18 @@ body {
     background-color: #FFF;
     color: #000;
 
+    @include mobile() {
+        @include res-mobile(padding, 100px, 0, 96px);
+    }
+
     &-content {
+        @extend %relative;
         @include res-desktop(width, 856px);
         margin: 0 auto;
+
+        @include mobile() {
+            @include res-mobile(width, 350px);
+        }
 
         & * {
             margin: 0;
@@ -29,10 +38,14 @@ body {
         & h2 {
             @extend %font-manrope-52, %font-500;
             text-transform: capitalize;
-            @include res-desktop(margin-bottom, 12px);
+            @include responsive(margin-bottom, 12px);
 
             &:not(:first-of-type) {
-                @include res-desktop(margin-top, 80px);
+                @include responsive(margin-top, 80px);
+            }
+
+            @include mobile() {
+                @include text-mobile(32px, 40px);
             }
         }
 
@@ -41,12 +54,16 @@ body {
         & > ul {
             background: #F6F6F6;
             @include res-desktop(padding, 0, 32px);
+
+            @include mobile() {
+                @include res-mobile(padding, 0, 16px);
+            }
         }
 
         & h2 + p {
-            @extend %font-manrope-24, %font-500;
+            @extend %font-manrope-24, %mob\:font-manrope-18, %font-500;
             opacity: 0.6;
-            @include res-desktop(margin-bottom, 40px);
+            @include responsive(margin-bottom, 40px);
             padding: 0;
             background: transparent;
 
@@ -66,6 +83,16 @@ body {
                 border-top-left-radius: unset;
                 border-top-right-radius: unset;
             }
+
+            @include mobile() {
+                @include res-mobile(padding-top, 16px);
+                @include res-mobile(border-top-left-radius, 16px);
+                @include res-mobile(border-top-right-radius, 16px);
+
+                &[start] {
+                    @include res-desktop(padding-top, 48px);
+                }
+            }
         }
 
         & > ol h3, & > ul p {
@@ -73,7 +100,7 @@ body {
         }
 
         & > p, & > ul {
-            @include res-desktop(padding-top, 16px);
+            @include responsive(padding-top, 16px);
         }
 
         & > p:has(+ ol:not([start])), & > ul + p:has(+ ul) {
@@ -87,10 +114,20 @@ body {
             @include res-desktop(right, 32px);
             @include res-desktop(padding-top, 40px);
             border-bottom: 2px solid #D9D9D9;
+
+            @include mobile() {
+                @include res-mobile(left, 16px);
+                @include res-mobile(right, 16px);
+                @include res-mobile(padding-top, 24px);
+            }
         }
 
         & > ol + p, & > ol + ul {
             @include res-desktop(padding-top, 20px);
+
+            @include mobile() {
+                @include res-mobile(padding-top, 16px);
+            }
         }
 
         & > p:has(+ h2), & > *:last-child {
@@ -99,12 +136,22 @@ body {
             @include res-desktop(padding-bottom, 32px);
             @include res-desktop(border-bottom-left-radius, 24px);
             @include res-desktop(border-bottom-right-radius, 24px);
+
+            @include mobile() {
+                @include res-mobile(padding-bottom, 24px);
+                @include res-mobile(border-bottom-left-radius, 16px);
+                @include res-mobile(border-bottom-right-radius, 16px);
+            }
         }
 
         & ol li {
             @extend %font-manrope, %font-500;
             @include text-desktop(32px, 40px);
             text-transform: capitalize;
+
+            @include mobile() {
+                @include text-mobile(24px, 32px);
+            }
 
             & h3 {
                 font-size: inherit !important;
@@ -122,7 +169,7 @@ body {
         }
 
         & p.subchapter strong {
-            @extend %font-manrope-24, %font-500, %text-black;
+            @extend %font-manrope-24, %mob\:font-manrope-18, %font-500, %text-black;
             text-transform: capitalize;
         }
 
@@ -131,7 +178,7 @@ body {
 
             & li {
                 @extend %relative;
-                @include res-desktop(padding-left, 20px);
+                @include responsive(padding-left, 20px);
             }
         }
         
@@ -140,20 +187,28 @@ body {
             @include res-desktop(padding-left, 52px);
             display: list-item;
             list-style: none;
+
+            @include mobile() {
+                @include res-mobile(padding-left, 36px);
+            }
         }
 
         & > ul li::before, & > p.list_item::before {
             @extend %absolute, %font-manrope;
-            @include res-desktop(font-size, 12px);
+            @include responsive(font-size, 12px);
             content: "•";
         }
 
         & > ul li::before {
-            @include res-desktop(left, 5px);
+            @include responsive(left, 5px);
         }
 
         & > p.list_item::before {
             @include res-desktop(left, 37px);
+
+            @include mobile() {
+                @include res-mobile(left, 21px);
+            }
         }
 
         & a {
