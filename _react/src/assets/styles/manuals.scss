@@ -114,7 +114,6 @@ body {
 
             &-item {
                 @extend %flex-start-center, %gap-12;
-                color: unset;
                 text-decoration: none;
 
                 &-icon {
@@ -127,7 +126,6 @@ body {
 
                 &-text {
                     @extend %font-manrope-18;
-                    color: #1657FC;
 
                     @include mobile() {
                         @include text-mobile(16px, 20px);

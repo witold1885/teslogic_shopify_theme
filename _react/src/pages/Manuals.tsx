@@ -71,7 +71,7 @@ const Manuals: FC = () => {
                                     <div className="manuals__content-links-title animate animate-small">PDF Manuals:</div>
                                     <div className="manuals__content-links-items">
                                         {content.links.map(({ text, href }, index) => (
-                                            <a href={href} className="manuals__content-links-item animate animate-small" key={`link-${index}`}>
+                                            <a href={href} className="manuals__content-links-item animate animate-small" key={`link-${index}`} target="_blank">
                                                 <Icon className="manuals__content-links-item-icon" svg={pdfIcon} />
                                                 <div className="manuals__content-links-item-text" dangerouslySetInnerHTML={{ __html: text }} />			
                                             </a>
