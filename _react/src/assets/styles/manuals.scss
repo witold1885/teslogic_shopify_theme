@@ -109,7 +109,7 @@ body {
 
             &-items {
                 @extend %flex-wrap, %mob\:flex-column, %mob\:gap-24;
-                @include res-desktop(gap, 80px);
+                @include res-desktop(gap, 20px, 80px);
             }
 
             &-item {
