@@ -89,7 +89,7 @@ body {
     }
 
     &__content {
-        @extend %flex-column, %gap-36;
+        @extend %w-full, %flex-1, %flex-column, %gap-36;
         @include res-desktop(margin-top, 36px);
 
         @include mobile() {
