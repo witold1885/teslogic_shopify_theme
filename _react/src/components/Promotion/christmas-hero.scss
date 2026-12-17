@@ -72,16 +72,24 @@
                     background: #FFF;
                     opacity: 0.2;
 
-                    @include mobile() {
-                        @include res-mobile(height, 1px);
-                    }
-
                     &-top {
                         @include animate.fade-line-shift-vertical('top', 73.5px, 0.35, 1.55, 0.7, 1.85);
                     }
 
                     &-bottom {
                         @include animate.fade-line-shift-vertical('bottom', -73.5px, 0.35, 1.55, 0.7, 1.85);
+                    }
+
+                    @include mobile() {
+                        @include res-mobile(height, 1px);
+
+                        &-top {
+                            @include animate.fade-line-shift-vertical('top', 48.5px, 0.35, 1.55, 0.7, 1.85);
+                        }
+
+                        &-bottom {
+                            @include animate.fade-line-shift-vertical('bottom', -48.5px, 0.35, 1.55, 0.7, 1.85);
+                        }
                     }
                 }
 
