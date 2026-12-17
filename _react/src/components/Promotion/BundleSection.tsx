@@ -244,7 +244,7 @@ const BundleSection: FC<BundleSectionProps> = ({ slug, mode = null, onCompatibil
                 <div className="bundle-section-gallery">
                     <img
                         className="object-cover"
-                        src={showDiscount === 30 ? bundleBfsVipImage : (showDiscount === 25 ? bundleBfsImage : bundleImage)}
+                        src={mode === 'bf26vip' ? bundleBfsVipImage : (mode === 'bf26' ? bundleBfsImage : bundleImage)}
                     />
                 </div>
                 <div className="bundle-section-form">
