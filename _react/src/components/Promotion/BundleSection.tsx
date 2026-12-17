@@ -110,7 +110,7 @@ const BundleSection: FC<BundleSectionProps> = ({ slug, mode = null, onCompatibil
     const { country } = useAppSelector(fetchContent)
 
     const discount: number = useMemo(() => mode === 'bf26vip' ? 30 : 0, [mode])
-    const showDiscount: number = useMemo(() => mode === 'bf26vip' ? 30 : (mode === 'bf26' ? 25 : 20), [mode])
+    const showDiscount: number = useMemo(() => mode === 'bf26vip' ? 30 : (mode === 'bf26' || mode === 'xmas26' ? 25 : 20), [mode])
 
     const currency: string = useMemo(() => country?.currency_code || 'USD', [country])
     // const currency: string = 'USD'
