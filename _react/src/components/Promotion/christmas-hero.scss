@@ -1,0 +1,165 @@
+@use '../../assets/styles/flexbox' as flexbox;
+@use '../../assets/styles/fonts' as fonts;
+@use '../../assets/styles/layout' as layout;
+@use '../../assets/styles/text' as text;
+@use '../../assets/styles/mixins' as *;
+@use '../../assets/styles/animate.scss' as animate;
+
+.xmas {
+
+    &-hero {
+        @extend %relative;
+        width: 100%;
+        height: 100vh;
+        background-image: url(../../assets/images/promotion/christmas/xmas-hero-bg.png);
+        background-size: cover;
+        background-position: center;
+        color: #FFF;
+
+        & > * {
+            @extend %absolute;
+
+            @include mobile() {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        &-tree {
+            @include block-desktop(708px, 810px);
+            @include res-desktop(top, 68px);
+            left: 0;
+            @include animate.fade-blur('tree', 28px, 1, 1.25, 1.25, 0.1);
+
+            @include mobile() {
+                @include block-mobile(354px, 404px);
+                @include res-mobile(top, 101.6px);
+            }
+        }
+
+        &-inner {
+            @extend %flex-column-start, %mob\:flex-column-center;
+            @include res-desktop(top, 212px);
+            @include res-desktop(left, 622px);
+            @include res-desktop(gap, 44px);
+
+            @include mobile() {
+                @include res-mobile(width, 327px);
+                @include res-mobile(top, 338px);
+                @include res-mobile(gap, 24px);
+            }
+
+            &-title {
+                @extend %font-900, %mob\:text-center;
+                font-family: "Neue Haas Grotesk Display Pro";
+                @include text-desktop(96px, 96px);
+                @include res-desktop(letter-spacing, -1.92px);
+                @include animate.fade-blur('title', 32px, 1, 0.28, 1.10, 0.85);
+
+                @include mobile() {
+                    @include text-mobile(68px, 68px);
+                    @include res-mobile(letter-spacing, -1.36px);
+                }
+            }
+
+            &-discounts {
+                @extend %flex-column-center, %gap-24, %mob\:gap-16, %mob\:w-full;
+                @include res-desktop(width, 526px);
+
+                &-border {
+                    @extend %w-full;
+                    @include res-desktop(height, 2px);
+                    background: #FFF;
+                    opacity: 0.2;
+
+                    @include mobile() {
+                        @include res-mobile(height, 1px);
+                    }
+
+                    &-top {
+                        @include animate.fade-line-shift-vertical('top', 73.5px, 0.35, 1.55, 0.7, 1.85);
+                    }
+
+                    &-bottom {
+                        @include animate.fade-line-shift-vertical('bottom', -73.5px, 0.35, 1.55, 0.7, 1.85);
+                    }
+                }
+
+                &-items {
+                    @extend %w-full, %flex;
+                    @include res-desktop(gap, 56px);
+                    @include animate.fade-blur('discounts', 16px, 1, 0.7, 0.7, 1.98);
+                }
+            }
+
+            &-discount {
+                @extend %flex-column, %mob\:flex-column-center, %mob\:flex-1, %mob\:gap-4;
+                @include res-desktop(gap, 9px);
+
+                @include mobile() {
+                    width: 50%;
+                }
+
+                &-percent {
+                    @extend %font-900, %uppercase;
+                    font-family: "Neue Haas Grotesk Display Pro";
+                    @include text-desktop(56px, 56px);
+                    @include res-desktop(letter-spacing, -1.12px);
+
+                    @include mobile() {
+                        @include text-mobile(32px, 40px);
+                        @include res-mobile(letter-spacing, -0.64px);
+                    }
+                }
+
+                &-text {
+                    @extend %font-manrope-24, %mob\:font-manrope-14;
+                    @include res-desktop(letter-spacing, 0.48px);
+
+                    @include mobile() {
+                        @include res-mobile(letter-spacing, 0.28px);
+                    }
+                }
+            }
+
+            &-date {
+                @extend %font-manrope, %font-500;
+                @include text-desktop(48px, 56px);
+                @include res-desktop(letter-spacing, 0.96px);
+                @include animate.fade-shift(64px, 1, 0.75, 2.70);
+
+                @include mobile() {
+                    @include text-mobile(28px, 36px);
+                    @include res-mobile(letter-spacing, 0.56px);
+                }
+            }
+        }
+
+        &-expand {
+            @extend %flex-center, %cursor-pointer;
+            @include square-desktop(92px);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            @include animate.fade-blur('expand', 0px, 1, 0.75, 0.75, 2.70);
+
+            @include mobile() {
+                @include square-mobile(80px);
+                @include res-mobile(bottom, 40px);
+            }
+
+            & > div {
+                opacity: 0.3;
+            }
+
+            & svg {
+                @include block-desktop(46.666px, 24.591px);
+                transform: scaleX(-1);
+
+                @include mobile() {
+                    @include block-mobile(40.579px, 21.383px);
+                }
+            }
+        }
+    }
+}

@@ -1,9 +1,13 @@
-import type { FC } from 'react'
+import type { ComponentType, FC } from 'react'
 import type { PromotionBannerProps } from './types'
-import BlackFridayHero from './BlackFridayHero'
+import { getComponent } from '../../layouts/components'
 
-const promotionComponents: Record<string, FC<PromotionBannerProps>> = {
-    bf26: BlackFridayHero
+const BlackFridayHero = getComponent(() => import('./BlackFridayHero.tsx'))
+const ChristmasHero = getComponent(() => import('./ChristmasHero.tsx'))
+
+const promotionComponents: Record<string, ComponentType<PromotionBannerProps>> = {
+    bf26: BlackFridayHero,
+    xmas26: ChristmasHero,
 }
 
 const PromotionBanner: FC<PromotionBannerProps> = ({ promotion, background, onExpand }) => {

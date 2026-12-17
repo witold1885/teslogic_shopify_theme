@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 $animations: (
     ("big", 40, 0.666),
     ("small", 20, 0.333)
@@ -86,4 +88,44 @@ $animationFn: cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
     --fade-offset: #{$offset}px;
     --fade-opacity: #{$opacity};
     animation: fade-up #{$duration}s cubic-bezier(0.333333, 1, 0.666667, 1) #{$delay}s backwards;
+}
+
+@mixin fade-blur($element, $from, $opacity, $fade-duration, $blur-duration, $delay) {
+    $duration: math.max($fade-duration, $blur-duration);
+    $fade-end: math.percentage(math.div($fade-duration, $duration));
+
+    @keyframes fade-blur-reveal-#{$element} {
+        0% { filter: blur(#{$from}); opacity: 0; }
+        #{$fade-end} {  opacity: #{$opacity}; }
+        100% { filter: blur(0); }
+    }
+
+    animation: fade-blur-reveal-#{$element} #{$duration}s cubic-bezier(0.333333, 1, 0.666667, 1) #{$delay}s backwards;
+}
+
+@mixin fade-line-shift-vertical($element, $translate, $fade-duration, $fade-delay, $shift-duration, $shift-delay) {
+    $total-duration: $fade-duration + $shift-duration;
+    $shift-start: math.percentage(math.div(($shift-delay - $fade-delay), $total-duration));
+    $fade-end: math.percentage(math.div($fade-duration, $total-duration));
+    $delay: math.min($fade-delay, $shift-delay);
+
+    @keyframes fade-line-shift-vertical-reveal-#{$element} {
+        0% { width: 0; transform: translateY(#{$translate}); }
+        #{$shift-start} { transform: translateY(#{$translate}); }
+        #{$fade-end} { width: 100%; }
+        100% { width: 100%; transform: translateY(0); }
+    }
+
+    animation: fade-line-shift-vertical-reveal-#{$element} #{$total-duration}s cubic-bezier(0.333333, 1, 0.666667, 1) #{$delay}s backwards;
+}
+
+@keyframes fade-shift-reveal {
+    from { transform: translateX(var(--fade-shift-translate, -100%)); opacity: 0; }
+    to { transform: translateX(0); opacity: var(--fade-shift-opacity, 1); }
+}
+
+@mixin fade-shift ($translate, $opacity, $duration, $delay) {
+    --fade-shift-translate: #{$translate};
+    --fade-shift-opacity: #{$opacity};
+    animation: fade-shift-reveal #{$duration}s cubic-bezier(0.333333, 1, 0.666667, 1) #{$delay}s backwards;
 }

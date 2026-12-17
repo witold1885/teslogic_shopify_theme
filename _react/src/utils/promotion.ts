@@ -1,6 +1,7 @@
 const promotionDates: Record<string, string[]> = {
     bf26vip: ['2026-11-26', '2026-11-26'],
-    bf26: ['2026-11-27', '2026-11-29']
+    bf26: ['2026-11-27', '2026-11-29'],
+    xmas26: ['2026-12-21', '2026-12-24'],
 }
 
 export const getCurrentPromotion = (): string | null => {
