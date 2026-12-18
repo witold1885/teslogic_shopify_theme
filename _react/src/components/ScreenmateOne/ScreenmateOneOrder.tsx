@@ -261,11 +261,11 @@ const ScreenmateOneOrder = forwardRef<HTMLDivElement, {}>(({}, ref) => {
                                         </span>
                                     </div>
                                 ))}
-                                {selectedModel?.sku === 'TS12' && (
+                                {/* {selectedModel?.sku === 'TS12' && (
                                     <div className="screenmate-one__order-form-details-delivery">
                                         Estimated delivery: <span>November</span>
                                     </div>
-                                )}
+                                )} */}
                             </div>
                         </div>
                     </div>
