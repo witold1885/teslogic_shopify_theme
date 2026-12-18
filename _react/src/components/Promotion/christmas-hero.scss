@@ -33,7 +33,7 @@
 
             @include mobile() {
                 @include block-mobile(354px, 404px);
-                @include res-mobile(top, 101.6px);
+                @include res-mobile(top, 58px);
             }
         }
 
@@ -45,7 +45,7 @@
 
             @include mobile() {
                 @include res-mobile(width, 327px);
-                @include res-mobile(top, 338px);
+                @include res-mobile(top, 294px);
                 @include res-mobile(gap, 24px);
             }
 
@@ -153,7 +153,7 @@
 
             @include mobile() {
                 @include square-mobile(80px);
-                @include res-mobile(bottom, 40px);
+                @include res-mobile(bottom, 66px);
             }
 
             & > div {
@@ -170,4 +170,10 @@
             }
         }
     }
+}
+
+.snowfall {
+    @extend %w-full, %h-full, %absolute, %inset;
+    pointer-events: none;
+    z-index: 9999;
 }

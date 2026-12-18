@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import './snowfall.scss'
 import { attachSnow } from '../../utils/snow-webgl'
 
 export default function Snowfall() {

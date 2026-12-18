@@ -11,6 +11,7 @@ import Dropdown, { type DropdownOption } from '../Common/Dropdown'
 import bundleImage from '../../assets/images/promotion/bundle/bundle.png'
 import bundleBfsImage from '../../assets/images/promotion/bundle/bundle-bfs.png'
 import bundleBfsVipImage from '../../assets/images/promotion/bundle/bundle-bfs-vip.png'
+import bundleXmasImage from '../../assets/images/promotion/bundle/bundle-xmas.png'
 import PowermateCompatibility from '../Powermate/PowermateCompatibility'
 import chevron from '../../assets/icons/chevron-white-left.svg'
 
@@ -74,6 +75,12 @@ interface PowermateVersion {
 }
 
 type Bundle = Product & BundlePricing & PowermateVersion
+
+const mainImageMap: Record<string, string> = {
+    'bf26vip': bundleBfsVipImage,
+    'bf26': bundleBfsImage,
+    'xmas26': bundleXmasImage
+}
 
 const commonTitle: string = 'Screenmate ONE + Powermate'
 
@@ -244,7 +251,7 @@ const BundleSection: FC<BundleSectionProps> = ({ slug, mode = null, onCompatibil
                 <div className="bundle-section-gallery">
                     <img
                         className="object-cover"
-                        src={mode === 'bf26vip' ? bundleBfsVipImage : (mode === 'bf26' ? bundleBfsImage : bundleImage)}
+                        src={mainImageMap[mode as string] || bundleImage}
                     />
                 </div>
                 <div className="bundle-section-form">
