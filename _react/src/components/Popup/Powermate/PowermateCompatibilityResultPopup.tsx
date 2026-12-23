@@ -48,6 +48,15 @@ const PowermateCompatibilityResultPopup: FC<CompatibilityResultPopupProps> = ({ 
             </>],
             buttons: [closeButton]
         },
+        boost: {
+            type: 'boost',
+            title: 'Powermate Boost is available!',
+            texts: [<>
+                Your vehicle may also support Powermate Performance. <br />
+                Would you like to check?
+            </>],
+            buttons: [closeButton, orderButton]
+        },
         warning: {
             type: 'warning',
             title: 'Automatic check',

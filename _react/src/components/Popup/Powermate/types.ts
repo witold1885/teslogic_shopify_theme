@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type CompatibilityResultPopupType = 'success' | 'warning' | 'default'
+export type CompatibilityResultPopupType = 'success' | 'boost' | 'warning' | 'default'
 
 export type CompatibilityResultPopupData = {
     title: string
@@ -18,7 +18,7 @@ export type PowermateCompatibilityPopupsProps = {
     setResultPopupOpen: (state: boolean) => void
     handleCheck: (boostOrderCallback?: () => void) => void
     handleConfirm: () => void
-    handleComplete: (proceed: boolean) => void
+    handleComplete: (proceed: boolean, boostAvailable?: boolean | null) => void
     handleBoostOrder: () => void
     resultPopupType: CompatibilityResultPopupType
 }

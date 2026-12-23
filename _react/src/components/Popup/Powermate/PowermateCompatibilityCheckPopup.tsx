@@ -10,7 +10,7 @@ import loader from '../../../assets/icons/blue-loader.svg'
 interface PopupProps {
     open: boolean
     onClose: () => void
-    onCompleted: (proceed: boolean) => void
+    onCompleted: (proceed: boolean, boostAvailable?: boolean | null) => void
 }
 
 type CompatibilityPayload = { vin: string; email: string; agree: boolean }
@@ -27,7 +27,7 @@ const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ open, onClose, onCom
     const dispatch = useAppDispatch()
 
     const { checkCompatibility, clearCompatibility } = useDynamicSlice('compatibility', () => import('../../../redux/slices/compatibility'))
-    const { loading, checkingCompleted, proceed, error, checkingError } = useAppSelector(fetchCompatibility)
+    const { loading, checkingCompleted, proceed, boostAvailable, error, checkingError } = useAppSelector(fetchCompatibility)
 
     const wrap = useRef<PopupRefProps>(null)
 
@@ -71,11 +71,11 @@ const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ open, onClose, onCom
                     setErrors(prev => ({ ...prev, vin: 'VIN is wrong' }))
                 }
             } else {
-                if (proceed !== undefined && proceed !== null) onCompleted(proceed)
+                if (proceed !== undefined && proceed !== null) onCompleted(proceed, boostAvailable)
             }
             dispatch(clearCompatibility())
         }
-    }, [checkingCompleted, proceed, checkingError, onCompleted, clearCompatibility])
+    }, [checkingCompleted, proceed, boostAvailable, checkingError, onCompleted, clearCompatibility])
 
     const handleClose = () => {
         wrap?.current?.close(() => onClose())

@@ -37,10 +37,10 @@ export const usePowermateCompatibilityPopups = () => {
         setWarningPopupOpen(false)
     }
 
-    const handleComplete = (proceed: boolean) => {
+    const handleComplete = (proceed: boolean, boostAvailable?: boolean | null) => {
         setIsBundle(isBundleRef.current || false)
         setCheckPopupOpen(false)
-        const type: CompatibilityResultPopupType = proceed ? 'success' : 'warning'
+        const type: CompatibilityResultPopupType = proceed ? (boostAvailable ? 'boost' : 'success') : 'warning'
         setResultPopupType(type)
         setResultPopupOpen(true)
     }

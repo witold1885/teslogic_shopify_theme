@@ -27,6 +27,7 @@ export const compatibilitySlice = createSlice({
         clearCompatibility: (state) => {
             state.checkingCompleted = false
             state.proceed = null
+            state.boostAvailable = null
             state.checkingError = null
         }
     },
@@ -36,6 +37,7 @@ export const compatibilitySlice = createSlice({
                 state.loading = true
                 state.checkingCompleted = false
                 state.proceed = null
+                state.boostAvailable = null
                 state.error = null
                 state.checkingError = null
             })
@@ -43,6 +45,7 @@ export const compatibilitySlice = createSlice({
                 state.loading = false
                 state.checkingCompleted = true
                 state.proceed = action.payload.proceed
+                state.boostAvailable = action.payload.boost_available
                 state.checkingError = action.payload.error
             })
             .addCase(checkCompatibility.rejected, (state, action) => {

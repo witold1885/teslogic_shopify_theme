@@ -6,5 +6,6 @@ export type CompatibilityPayload = {
 export interface CompatibilityResponse {
     success: boolean
     proceed?: boolean
+    boost_available?: boolean
     error?: string
 }
