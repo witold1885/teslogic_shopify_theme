@@ -98,7 +98,7 @@
             }
         }
 
-        &:last-child {
+        &:nth-child(2) {
             @extend %font-500;
             @include res-desktop(padding, 20px);
 		    border: none;
