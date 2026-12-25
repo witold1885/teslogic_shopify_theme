@@ -15,7 +15,6 @@ export const useBundleSection = () => {
         const offer: string | null = urlSearchParams?.get('offer') || null
         const mode = promotion === 'bf26vip' && offer === 'vip' ? 'bf26vip' : promotion
         setBundleMode(mode)
-        console.log({ bundle, offer, mode })
 
         if (bundle === 'boost' || bundle === 'performance') {
             setBundleSlug(`one-powermate-${bundle}`)

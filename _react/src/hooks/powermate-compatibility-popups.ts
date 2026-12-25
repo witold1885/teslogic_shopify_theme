@@ -1,5 +1,12 @@
 import { useState, useRef } from 'react'
-import type { CompatibilityResultPopupType } from '../components/Popup/Powermate/types'
+import type {
+    CompatibilityCheckPopupMode,
+    CompatibilityCheckPopupData,
+    CompatibilityResultPopupData
+} from '../components/Popup/Powermate/types'
+
+const defaultCheckPopupData: CompatibilityCheckPopupData = { vin: null, email: null, agree: null }
+const defaultResultPopupData: CompatibilityResultPopupData = { proceed: null, boostAvailable: null, manualCheckingProcessed: null }
 
 export const usePowermateCompatibilityPopups = () => {
     const confirmCallbackRef = useRef<(() => void) | undefined>(undefined)
@@ -8,9 +15,11 @@ export const usePowermateCompatibilityPopups = () => {
     
     const [isBundle, setIsBundle] = useState<boolean>(false)
     const [warningPopupOpen, setWarningPopupOpen] = useState<boolean>(false)
+    const [checkPopupMode, setCheckPopupMode] = useState<CompatibilityCheckPopupMode>('auto')
+    const [checkPopupData, setCheckPopupData] = useState<CompatibilityCheckPopupData>(defaultCheckPopupData)
     const [checkPopupOpen, setCheckPopupOpen] = useState<boolean>(false)
     const [resultPopupOpen, setResultPopupOpen] = useState<boolean>(false)
-    const [resultPopupType, setResultPopupType] = useState<CompatibilityResultPopupType>('default')
+    const [resultPopupData, setResultPopupData] = useState<CompatibilityResultPopupData>(defaultResultPopupData)
     
     const handleWarning = (confirmCallback?: () => void, boostOrderCallback?: () => void, isBundle?: boolean) => {
         setIsBundle(isBundle || false)
@@ -26,6 +35,7 @@ export const usePowermateCompatibilityPopups = () => {
             isBundleRef.current = isBundle
         }
         setWarningPopupOpen(false)
+        setCheckPopupMode('auto')
         setCheckPopupOpen(true)
         if (!boostOrderCallbackRef.current) {
             boostOrderCallbackRef.current = boostOrderCallback
@@ -37,25 +47,42 @@ export const usePowermateCompatibilityPopups = () => {
         setWarningPopupOpen(false)
     }
 
-    const handleComplete = (proceed: boolean, boostAvailable?: boolean | null) => {
+    const handleComplete = (
+        proceed: boolean | null,
+        boostAvailable: boolean | null,
+        popupData?: CompatibilityCheckPopupData
+    ) => {
         setIsBundle(isBundleRef.current || false)
+        setCheckPopupData(popupData || defaultCheckPopupData)
         setCheckPopupOpen(false)
-        const type: CompatibilityResultPopupType = proceed ? (boostAvailable ? 'boost' : 'success') : 'warning'
-        setResultPopupType(type)
+        setResultPopupData({ proceed, boostAvailable, manualCheckingProcessed: null })
         setResultPopupOpen(true)
     }
 
     const handleBoostOrder = () => {
         boostOrderCallbackRef.current?.()
         setResultPopupOpen(false)
-        setResultPopupType('default')
+        setResultPopupData(defaultResultPopupData)
+    }
+
+    const handleManualCheck = () => {
+        setResultPopupOpen(false)
+        setResultPopupData(defaultResultPopupData)
+        setCheckPopupMode('manual')
+        setCheckPopupOpen(true)
+    }
+
+    const handleManualComplete = (manualCheckingProcessed: boolean | null) => {
+        setCheckPopupOpen(false)
+        setResultPopupData({ proceed: null, boostAvailable: null, manualCheckingProcessed })
+        setResultPopupOpen(true)
     }
     
     return {
         warningPopupOpen, setWarningPopupOpen,
-        checkPopupOpen, setCheckPopupOpen,
+        checkPopupMode, setCheckPopupMode, checkPopupData, checkPopupOpen, setCheckPopupOpen,
         resultPopupOpen, setResultPopupOpen,
-        resultPopupType, isBundle,
-        handleWarning, handleCheck, handleConfirm, handleComplete, handleBoostOrder
+        resultPopupData, isBundle,
+        handleWarning, handleCheck, handleConfirm, handleComplete, handleBoostOrder, handleManualCheck, handleManualComplete
     }
 }

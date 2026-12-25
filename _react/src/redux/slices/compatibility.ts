@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import type { CompatibilityPayload, CompatibilityResponse } from '../../types/compatibility'
+import type { CompatibilityAutoResponse, CompatibilityManualResponse, CompatibilityPayload, CompatibilityResponse } from '../../types/compatibility'
 import { initialState } from '../states/compatibility'
 
 export const checkCompatibility = createAsyncThunk(
@@ -7,6 +7,42 @@ export const checkCompatibility = createAsyncThunk(
     async (data: CompatibilityPayload, { rejectWithValue }) => {
         const { default: api } = await import('../api')
         const result = await api.post<CompatibilityResponse>('mail/check-compatibility', data)
+
+        if (!result.success) {
+            return rejectWithValue(result.message)
+        }
+
+        if (!result.data.success) {
+            return rejectWithValue(result.data.error)
+        }
+
+        return result.data
+    }
+)
+
+export const checkCompatibilityAuto = createAsyncThunk(
+    'compatibility/checkCompatibilityAuto',
+    async (data: CompatibilityPayload, { rejectWithValue }) => {
+        const { default: api } = await import('../api')
+        const result = await api.post<CompatibilityAutoResponse>('mail/compatibility/auto', data)
+
+        if (!result.success) {
+            return rejectWithValue(result.message)
+        }
+
+        if (!result.data.success) {
+            return rejectWithValue(result.data.error)
+        }
+
+        return result.data
+    }
+)
+
+export const checkCompatibilityManual = createAsyncThunk(
+    'compatibility/checkCompatibilityManual',
+    async (data: CompatibilityPayload, { rejectWithValue }) => {
+        const { default: api } = await import('../api')
+        const result = await api.post<CompatibilityManualResponse>('mail/compatibility/manual', data)
 
         if (!result.success) {
             return rejectWithValue(result.message)
@@ -28,12 +64,13 @@ export const compatibilitySlice = createSlice({
             state.checkingCompleted = false
             state.proceed = null
             state.boostAvailable = null
+            state.manualCheckingProcessed = null
             state.checkingError = null
         }
     },
     extraReducers: (builder) => {
         builder
-            .addCase(checkCompatibility.pending, (state) => {
+            .addCase(checkCompatibilityAuto.pending, (state) => {
                 state.loading = true
                 state.checkingCompleted = false
                 state.proceed = null
@@ -41,15 +78,32 @@ export const compatibilitySlice = createSlice({
                 state.error = null
                 state.checkingError = null
             })
-            .addCase(checkCompatibility.fulfilled, (state, action) => {
+            .addCase(checkCompatibilityAuto.fulfilled, (state, action) => {
                 state.loading = false
                 state.checkingCompleted = true
                 state.proceed = action.payload.proceed
                 state.boostAvailable = action.payload.boost_available
                 state.checkingError = action.payload.error
             })
-            .addCase(checkCompatibility.rejected, (state, action) => {
+            .addCase(checkCompatibilityAuto.rejected, (state, action) => {
                 state.loading = false
+                state.error = action.payload as string
+            })
+
+            .addCase(checkCompatibilityManual.pending, (state) => {
+                state.loading = true
+                state.manualCheckingProcessed = null
+                state.error = null
+                state.checkingError = null
+            })
+            .addCase(checkCompatibilityManual.fulfilled, (state, action) => {
+                state.loading = false
+                state.manualCheckingProcessed = true
+                state.checkingError = action.payload.error
+            })
+            .addCase(checkCompatibilityManual.rejected, (state, action) => {
+                state.loading = false
+                state.manualCheckingProcessed = false
                 state.error = action.payload as string
             })
     }

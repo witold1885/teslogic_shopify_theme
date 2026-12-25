@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback, type FC } from 'react'
+import type { CompatibilityCheckPopupMode, CompatibilityCheckPopupData } from './types'
 import * as yup from 'yup'
 import { useAppDispatch, useAppSelector } from '../../../redux/hooks'
 import { fetchCompatibility } from '../../../redux/selectors/compatibility'
@@ -8,9 +9,12 @@ import Icon from '../../Common/Icon'
 import loader from '../../../assets/icons/blue-loader.svg'
 
 interface PopupProps {
+    mode: CompatibilityCheckPopupMode
+    popupData?: CompatibilityCheckPopupData
     open: boolean
     onClose: () => void
-    onCompleted: (proceed: boolean, boostAvailable?: boolean | null) => void
+    onCompleted: (proceed: boolean | null, boostAvailable: boolean | null, popupData?: CompatibilityCheckPopupData) => void
+    onManualCompleted: (manualCheckingProcessed: boolean | null) => void
 }
 
 type CompatibilityPayload = { vin: string; email: string; agree: boolean }
@@ -23,15 +27,15 @@ const compatibilitySchema = yup.object<Record<keyof CompatibilityPayload, typeof
     agree: yup.boolean().oneOf([true])
 }).required()
 
-const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ open, onClose, onCompleted }) => {
+const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ mode = 'auto', popupData, open, onClose, onCompleted, onManualCompleted }) => {
     const dispatch = useAppDispatch()
 
-    const { checkCompatibility, clearCompatibility } = useDynamicSlice('compatibility', () => import('../../../redux/slices/compatibility'))
-    const { loading, checkingCompleted, proceed, boostAvailable, error, checkingError } = useAppSelector(fetchCompatibility)
+    const { checkCompatibilityAuto, checkCompatibilityManual, clearCompatibility } = useDynamicSlice('compatibility', () => import('../../../redux/slices/compatibility'))
+    const { loading, checkingCompleted, proceed, boostAvailable, manualCheckingProcessed, error, checkingError } = useAppSelector(fetchCompatibility)
 
     const wrap = useRef<PopupRefProps>(null)
 
-    const [data, setData] = useState<CompatibilityPayload>({ vin: '', email: '', agree: false })
+    const [data, setData] = useState<CompatibilityPayload>({ vin: popupData?.vin || '', email: popupData?.email || '', agree: popupData?.agree || false })
     const [errors, setErrors] = useState<Record<keyof CompatibilityPayload, string | null>>({ vin: null, email: null, agree: null })
 
     const fields = useMemo(() => ({
@@ -60,22 +64,31 @@ const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ open, onClose, onCom
     const handleSubmit = useCallback(async () => {
         const formValid = await validateForm(data)
         if (formValid) {
-            dispatch(checkCompatibility(data))
+            dispatch(mode === 'auto' ? checkCompatibilityAuto(data) : checkCompatibilityManual(data))
         }
-    }, [data, validateForm, dispatch, checkCompatibility])
+    }, [data, validateForm, dispatch, mode, checkCompatibilityAuto, checkCompatibilityManual])
 
     useEffect(() => {
         if (checkingCompleted) {
             if (checkingError) {
-                if (checkingError === 'wrong-vin') {
-                    setErrors(prev => ({ ...prev, vin: 'VIN is wrong' }))
+                if (checkingError === 'wrong-vin-length') {
+                    setErrors(prev => ({ ...prev, vin: 'Please enter a 17-character VIN' }))
+                }
+                if (checkingError === 'wrong-vin-checksum') {
+                    setErrors(prev => ({ ...prev, vin: 'Please check your VIN and try again' }))
                 }
             } else {
-                if (proceed !== undefined && proceed !== null) onCompleted(proceed, boostAvailable)
+                if (proceed !== undefined && proceed !== null) onCompleted(proceed, boostAvailable, data as CompatibilityCheckPopupData)
             }
             dispatch(clearCompatibility())
         }
-    }, [checkingCompleted, proceed, boostAvailable, checkingError, onCompleted, clearCompatibility])
+    }, [checkingCompleted, checkingError, onCompleted, proceed, boostAvailable, data, clearCompatibility])
+
+    useEffect(() => {
+        if (manualCheckingProcessed !== null) {
+            onManualCompleted(manualCheckingProcessed)
+        }
+    }, [manualCheckingProcessed, onManualCompleted])
 
     const handleClose = () => {
         wrap?.current?.close(() => onClose())
@@ -115,7 +128,7 @@ const PowermateCompatibilityCheckPopup: FC<PopupProps> = ({ open, onClose, onCom
             <div className="compatibility-check-dialog-submit">
                 <button type="button" className="compatibility-dialog-button" onClick={handleSubmit}>
                     {!loading ? (
-                        <span className="ready">Send Request</span>
+                        <span className="ready">{mode === 'auto' ? 'Send Request' : 'Request Compatibility Check'}</span>
                     ) : (
                         <span className="loading">
                             <span>Loading</span>

@@ -128,10 +128,10 @@ const ScreenmateOne: FC = () => {
 
     const {
         warningPopupOpen, setWarningPopupOpen,
-        checkPopupOpen, setCheckPopupOpen,
+        checkPopupMode, setCheckPopupMode, checkPopupData, checkPopupOpen, setCheckPopupOpen,
         resultPopupOpen, setResultPopupOpen,
-        resultPopupType, isBundle,
-        handleWarning, handleCheck, handleConfirm, handleComplete, handleBoostOrder
+        resultPopupData, isBundle,
+        handleWarning, handleCheck, handleConfirm, handleComplete, handleBoostOrder, handleManualCheck, handleManualComplete
     } = usePowermateCompatibilityPopups()
     
     const { bundleSlug, bundleMode, bundleSectionShown, bundleSectionScroll } = useBundleSection()
@@ -147,10 +147,10 @@ const ScreenmateOne: FC = () => {
             <LazySection minHeight="0px" forceRender={true}>
                 <PowermateCompatibilityPopups {...{
                     warningPopupOpen, setWarningPopupOpen,
-                    checkPopupOpen, setCheckPopupOpen,
+                    checkPopupMode, setCheckPopupMode, checkPopupData, checkPopupOpen, setCheckPopupOpen,
                     resultPopupOpen, setResultPopupOpen,
-                    handleCheck, handleConfirm, handleComplete, handleBoostOrder,
-                    resultPopupType, isBundle
+                    handleCheck, handleConfirm, handleComplete, handleBoostOrder, handleManualCheck, handleManualComplete,
+                    resultPopupData, isBundle
                 }} />
             </LazySection>
         )}
